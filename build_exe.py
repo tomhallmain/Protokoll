@@ -20,8 +20,9 @@ starts of the same build reuse that folder. It is then smoke-tested with
 args are forwarded to Nuitka, e.g. ``--show-scons`` or ``--jobs=4``.
 
 Before compressing the onefile payload, the last step of the compile, the
-build waits for enough free memory (scripts/nuitka_memory_wait.py), since a
-failed allocation there loses the whole compile. ``--min-free-memory=<GiB>``
+build waits for enough free memory (the memory-wait plugin, from app-release
+when installed), since a failed allocation there loses the whole compile.
+``--min-free-memory=<GiB>``
 sets the amount instead of the estimate; 0 turns the wait off. Each step is
 timed, and the log goes to ``build/logs/build_exe-<build id>.log`` as well
 (Nuitka's own output only to the console).
@@ -44,8 +45,8 @@ bundled so the app logs it at startup, and
 ``--lock=<file>`` installs the build venv from such a file instead of
 requirements-build.txt, to repeat a known good build; packages already in the
 venv but absent from the file stay installed, so delete .venv-build first for
-an exact copy. scripts/package_release.py publishes the executable in dist/ as
-a GitHub release.
+an exact copy. app-release publishes the executable in dist/ as a GitHub
+release.
 """
 import contextlib
 import glob
@@ -74,8 +75,9 @@ SMOKE_TEST_MODULE = os.path.join("src", "utils", "smoke_test.py")
 BUILD_INFO_PATH = os.path.join(BUILD_DIR, "build_info.json")
 LOCK_PATH = os.path.join(BUILD_DIR, "build-requirements.lock.txt")
 LOG_DIR = os.path.join(REPO_ROOT, "build", "logs")
-MEMORY_WAIT_PLUGIN = os.path.join(REPO_ROOT, "scripts", "nuitka_memory_wait.py")
-# Read by MEMORY_WAIT_PLUGIN.
+# Set by app-release, which ships the memory-wait plugin, when it runs this script.
+MEMORY_WAIT_PLUGIN_ENV = "NUITKA_MEMORY_WAIT_PLUGIN"
+# Read by the memory-wait plugin.
 MIN_FREE_MEMORY_ENV = "BUILD_MIN_FREE_MEMORY_GB"
 # Versions the build output and build_info.json record.
 RECORDED_DISTRIBUTIONS = (
@@ -240,12 +242,11 @@ def _write_build_info(version: str, build_id: str, environment: dict, with_oqs: 
     info = {
         "version": version,
         "build_id": build_id,
-        # scripts/package_release.py rebuilds with --with-oqs when this is true.
+        # app-release rebuilds with --with-oqs when this is true.
         "with_oqs": with_oqs,
         "python": environment["python"],
         "packages": {name: v for name, v in environment["packages"].items() if v},
-        # Anyone with the executable can read this path; scripts/package_release.py
-        # warns of it.
+        # Anyone with the executable can read this path; app-release warns of it.
         "source": {"repo": REPO_ROOT, **_version_module()["source_state"](REPO_ROOT)},
     }
     os.makedirs(BUILD_DIR, exist_ok=True)
@@ -267,8 +268,30 @@ def _locale_files() -> list:
     return sorted(os.path.relpath(path, REPO_ROOT) for path in glob.glob(pattern))
 
 
+def _memory_wait_plugin():
+    """The memory-wait plugin's path: from app-release's variable, else from an
+    installed app-release, else None (the build does not wait)."""
+    path = os.environ.get(MEMORY_WAIT_PLUGIN_ENV)
+    tool = None if path else shutil.which("app-release")
+    if tool:
+        try:
+            result = subprocess.run([tool, "--memory-wait-plugin"], capture_output=True, text=True,
+                                    stdin=subprocess.DEVNULL, timeout=60)
+        except (OSError, subprocess.SubprocessError) as e:
+            logger.warning(f"Cannot ask {tool} for the memory-wait plugin: {e}")
+        else:
+            if result.returncode == 0:
+                path = result.stdout.strip()
+    if path and os.path.isfile(path):
+        logger.info(f"Memory-wait plugin: {path}")
+        return path
+    logger.warning("No memory-wait plugin: the onefile step will not wait for free memory. "
+                   "Install app-release, or build through it.")
+    return None
 
-def _common_args(exe_name: str, unpack_prefix: str, version: str, build_id: str) -> list:
+
+def _common_args(exe_name: str, unpack_prefix: str, version: str, build_id: str,
+                 memory_wait_plugin=None) -> list:
     args = [
         "--onefile",
         # The exe unpacks its runtime to this folder. A fixed path (no
@@ -293,7 +316,7 @@ def _common_args(exe_name: str, unpack_prefix: str, version: str, build_id: str)
         # metadata entry points; without it every encrypted save fails over to
         # plaintext JSON.
         "--include-distribution-metadata=keyring",
-        f"--user-plugin={MEMORY_WAIT_PLUGIN}",
+        *([f"--user-plugin={memory_wait_plugin}"] if memory_wait_plugin else []),
     ]
     args += [f"--include-data-files={f}={f}" for f in DATA_FILES]
     args += [f"--include-data-files={f}={f}" for f in _locale_files()]
@@ -459,12 +482,13 @@ def main() -> None:
     _write_lock_file(python)
     _write_build_info(version, build_id, _environment_versions(python), with_oqs)
     extra_args = _oqs_args(python, with_oqs) + _chardet_args(python)
+    memory_wait_plugin = _memory_wait_plugin()
 
     for base_name, entry, unpack_prefix, target_args in TARGETS:
         exe_name = _exe_name(base_name)
         nuitka_args = [
-            *_common_args(exe_name, unpack_prefix, version, build_id), *target_args(), *extra_args,
-            *args, os.path.join(REPO_ROOT, entry),
+            *_common_args(exe_name, unpack_prefix, version, build_id, memory_wait_plugin),
+            *target_args(), *extra_args, *args, os.path.join(REPO_ROOT, entry),
         ]
         with _timed(f"Compiling {base_name} with Nuitka"):
             result = subprocess.run([python, "-m", "nuitka", *nuitka_args], cwd=REPO_ROOT,

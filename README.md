@@ -47,13 +47,19 @@ on a machine without Python and uses the same settings, trackers and keys as
    `--smoke-test` in a scratch environment. Add `--with-oqs` for quantum-safe
    (OQS) key encapsulation; a build without it cannot read data encrypted with
    OQS keys. The log of each build is in `build/logs/`.
-3. Publish it as a GitHub release (needs the GitHub CLI, `gh`):
+
+   Before compressing the executable, the build waits for enough free memory
+   (`--min-free-memory=<GiB>` sets the amount; 0 turns the wait off). The wait
+   needs [app-release](https://github.com/tomhallmain/release-tools) installed,
+   which ships the plugin that does it; without it the build warns and doesn't
+   wait.
+3. Publish it as a GitHub release with
+   [app-release](https://github.com/tomhallmain/release-tools), a separate tool
+   installed with pipx:
    ```
-   python scripts/package_release.py
+   app-release <checkout>
    ```
-   It rebuilds the executable if it is behind the checkout, stages it with its
-   checksums and lock file, and creates a draft release after asking; rerun with
-   `--publish` to publish the draft.
+   See its README for the options.
 
 Where the executable keeps its files:
 
