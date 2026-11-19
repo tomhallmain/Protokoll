@@ -302,6 +302,62 @@ def delete_key_store(service_name: str, app_identifier: str) -> None:
     clear_key_store_cache(service_name, app_identifier)
 
 
+def private_key_error(service_name: str, app_identifier: str) -> Optional[str]:
+    """Why the stored private key cannot be opened, or None when it opens.
+
+    None when there is no key store. A missing passphrase is reported rather
+    than generated: creating one here would make the next decrypt fail and
+    leave a credential that does not match the store. A keyring that cannot be
+    read raises: that says nothing about the key, and a caller may discard
+    material on the strength of this answer.
+    """
+    store = read_key_store(service_name, app_identifier)
+    if store is None:
+        return None
+    passphrase = os.environ.get(f"{service_name.upper()}_PASSPHRASE")
+    if passphrase is None:
+        with _key_store_lock:
+            passphrase = _passphrase_cache.get((service_name, app_identifier))
+    if not passphrase:
+        passphrase = keyring.get_password(
+            service_name, namespaced_key(app_identifier, "passphrase")
+        )
+    if not passphrase:
+        return "passphrase is absent"
+    try:
+        salt = bytes.fromhex(store[BaseEncryptor.SALT_KEY])
+        nonce = bytes.fromhex(store[BaseEncryptor.NONCE_KEY])
+        tag = bytes.fromhex(store[BaseEncryptor.TAG_KEY])
+        encrypted_priv = bytes.fromhex(store[BaseEncryptor.ENCRYPTED_PRIV_KEY])
+    except (KeyError, ValueError) as e:
+        return f"key store is incomplete ({e})"
+    storage_key = BaseEncryptor._derive_key(passphrase, salt, 32)
+    cipher = Cipher(algorithms.AES(storage_key), modes.GCM(nonce, tag), default_backend())
+    decryptor = cipher.decryptor()
+    try:
+        decryptor.update(encrypted_priv) + decryptor.finalize()
+    except Exception as e:
+        return f"{type(e).__name__}: {e}" if str(e) else type(e).__name__
+    return None
+
+
+def discard_key_material(service_name: str, app_identifier: str) -> None:
+    """Remove the key store, leftover keychain items, and the passphrase.
+
+    For material that cannot be opened. Anything already encrypted under it
+    stays unreadable. The next run generates new keys.
+    """
+    delete_key_store(service_name, app_identifier)
+    BaseEncryptor._delete_legacy_keyring_items(service_name, app_identifier)
+    try:
+        keyring.delete_password(
+            service_name, namespaced_key(app_identifier, "passphrase")
+        )
+    except Exception:
+        pass
+    clear_key_store_cache(service_name, app_identifier)
+
+
 class KeyMaterialError(Exception):
     """Prior key material exists but could not be loaded.
 
@@ -523,6 +579,37 @@ def get_key_base(app_identifier, key, encryptor_type=None):
 # Passphrases and Passwords
 # =============================================================================
 
+def windows_credential_targets(service_name: str, username: str) -> tuple[str, str]:
+    """Credential Manager targets WinVaultKeyring uses for one username.
+
+    The password written most recently for a service is stored under the
+    service name. When another username already holds that slot, this
+    username is kept as ``username@service``.
+    """
+    return service_name, f"{username}@{service_name}"
+
+
+def read_windows_credential(service_name: str, username: str):
+    """Return the generic credential for this service username, or None.
+
+    Tries the same two targets as keyring's Windows backend. A missing
+    target (CredRead error 1168) is skipped.
+    """
+    import pywintypes
+    import win32cred
+
+    for target in windows_credential_targets(service_name, username):
+        try:
+            cred = win32cred.CredRead(target, win32cred.CRED_TYPE_GENERIC, 0)
+        except pywintypes.error as exc:
+            if exc.winerror == 1168 and exc.funcname == "CredRead":
+                continue
+            raise
+        if cred.get("UserName") == username:
+            return cred
+    return None
+
+
 class PassphraseManager:
     @staticmethod
     def get_passphrase(service_name="MyApp", app_identifier="main_app"):
@@ -566,18 +653,33 @@ class PassphraseManager:
             # Generate and store new passphrase
             passphrase = os.urandom(32).hex()
             keyring.set_password(service_name, key, passphrase)
-            
-            # Lock down permissions (Windows specific)
+
+            # Lock down the credential keyring just wrote. That step is optional:
+            # a missing pywin32, or a CredRead miss, must not abort key creation.
+            # The target is the service name, or username@service when that slot
+            # is already held by another username.
             try:
                 import win32security
                 import win32cred
-                cred = win32cred.CredRead(f"{service_name}/{app_identifier}", 
-                                         win32cred.CRED_TYPE_GENERIC, 0)
-                sd = win32security.SECURITY_DESCRIPTOR()
-                sd.SetSecurityDescriptorOwner(win32security.LookupAccountName(None, os.getlogin())[0], True)
-                win32cred.CredWrite(cred, win32cred.CRED_PRESERVE_CREDENTIAL_BLOB)
+                cred = read_windows_credential(service_name, key)
+                if cred is None:
+                    print(
+                        f"Passphrase for {service_name}:{app_identifier} was stored, "
+                        f"but Credential Manager has no entry under "
+                        f"{' or '.join(windows_credential_targets(service_name, key))} "
+                        f"to lock down."
+                    )
+                else:
+                    sd = win32security.SECURITY_DESCRIPTOR()
+                    sd.SetSecurityDescriptorOwner(win32security.LookupAccountName(None, os.getlogin())[0], True)
+                    win32cred.CredWrite(cred, win32cred.CRED_PRESERVE_CREDENTIAL_BLOB)
             except ImportError:
                 pass  # Fallback if pywin32 not available
+            except Exception as exc:
+                print(
+                    f"Could not lock down the passphrase credential for "
+                    f"{service_name}:{app_identifier}: {exc}"
+                )
         
         return passphrase
 

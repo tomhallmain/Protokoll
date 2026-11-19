@@ -11,12 +11,17 @@ backup cannot cover: seeding a new machine, or capturing state before a
 change. Routine backups happen whenever the key store is written -- see
 AUTO_BACKUP_KEY_STORE in src/utils/encryptor.py.
 
+``reset`` discards key material whose private key does not open, so the next
+start of the app can generate new keys. It leaves the plaintext cache in
+place and refuses while an encrypted cache still depends on the old keys.
+
 Usage:
   python scripts/key_material.py                       # status
   python scripts/key_material.py status --include-legacy
   python scripts/key_material.py backup                # to the detected drive
   python scripts/key_material.py backup -o E:/keys.json
   python scripts/key_material.py backup --stdout       # print, write nothing
+  python scripts/key_material.py reset                 # discard keys that do not open
 """
 from __future__ import annotations
 
@@ -39,12 +44,14 @@ from src.utils.encryptor import (  # noqa: E402
     KEY_STORE_DIR_ENV_VAR,
     available_external_drives,
     default_key_backup_path,
+    discard_key_material,
     export_key_material,
     get_key_base,
     has_prior_key_material,
     key_store_path,
     namespaced_key,
     peek_passphrase,
+    private_key_error,
     read_key_store,
 )
 import keyring  # noqa: E402
@@ -110,6 +117,19 @@ def _report_identifier(service_name: str, app_identifier: str) -> None:
         print(f"                present, {os.path.getsize(store_path)} bytes, "
               f"modified {_mtime(store_path)}")
         print(f"  encryptor   : {store.get(ENCRYPTOR_TYPE_KEY, 'unknown')}")
+        try:
+            opened = private_key_error(service_name, app_identifier)
+        except Exception as e:
+            opened = None
+            print(f"  private key : NOT CHECKED, keychain unreadable ({e})")
+        else:
+            if not opened:
+                print("  private key : opens")
+        if opened:
+            print(f"  private key : DOES NOT OPEN ({opened})")
+            print("                the app cannot encrypt with these keys;")
+            print("                `reset` discards them when no encrypted cache")
+            print("                still depends on them")
 
     print(f"  passphrase  : {'present in keychain' if peek_passphrase(service_name, app_identifier) else 'ABSENT'}")
 
@@ -213,6 +233,71 @@ def cmd_backup(args: argparse.Namespace) -> int:
     return 0
 
 
+def _encrypted_cache_path() -> str:
+    """The app cache encrypted under the current identifier.
+
+    Same place ConfigManager keeps it: ~/.protokoll, or PROTOKOLL_CACHE_DIR
+    when that is set. The filename matches AppInfoCache.CACHE_FILENAME.
+    """
+    root = os.environ.get(KEY_STORE_DIR_ENV_VAR) or os.path.join(
+        os.path.expanduser("~"), ".protokoll"
+    )
+    return os.path.join(root, "app_info_cache.enc")
+
+
+def cmd_reset(args: argparse.Namespace) -> int:
+    """Discard key material whose private key does not open.
+
+    Leaves the plaintext cache alone. The next start of the app generates new
+    keys and encrypts that cache. Refuses while an encrypted cache exists,
+    unless --force is given: those bytes need the old keys.
+    """
+    print(f"Service: {AppInfo.SERVICE_NAME}")
+    encrypted_cache = _encrypted_cache_path()
+    discarded = False
+    for app_identifier in _identifiers(args.include_legacy):
+        print(f"\n--- {app_identifier} ---")
+        if not has_prior_key_material(AppInfo.SERVICE_NAME, app_identifier):
+            print("  No key material found.")
+            continue
+        try:
+            problem = private_key_error(AppInfo.SERVICE_NAME, app_identifier)
+        except Exception as e:
+            print(f"  Keychain could not be read ({e}). Nothing was discarded.")
+            return 1
+        if read_key_store(AppInfo.SERVICE_NAME, app_identifier) is not None and problem is None:
+            print("  Private key opens. Leaving it in place.")
+            continue
+        if problem is None:
+            print("  No key store to open. Leaving the passphrase in place.")
+            continue
+        if (
+            app_identifier == AppInfo.APP_IDENTIFIER
+            and os.path.exists(encrypted_cache)
+            and not args.force
+        ):
+            print(f"  Encrypted cache exists at {encrypted_cache}.")
+            print("  These keys are what open it. Re-run with --force to discard")
+            print("  them anyway, which leaves that cache unreadable.")
+            return 1
+        print(f"  Private key does not open ({problem}).")
+        if not args.yes:
+            if not sys.stdin.isatty():
+                print("  Re-run with --yes to discard it.")
+                return 1
+            answer = input("  Discard this key material? [y/N]: ")
+            if answer.strip().lower() not in ("y", "yes"):
+                print("  Left in place.")
+                continue
+        discard_key_material(AppInfo.SERVICE_NAME, app_identifier)
+        discarded = True
+        print("  Discarded. The plaintext cache was left in place.")
+        print("  Start the app to generate new keys; it will encrypt that cache.")
+    if not discarded:
+        print("\nNothing was discarded.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     sub = parser.add_subparsers(dest="command")
@@ -231,6 +316,19 @@ def main() -> int:
     backup.add_argument("--stdout", action="store_true", help="Print instead of writing.")
     backup.add_argument("--include-legacy", action="store_true", help=legacy_help)
     backup.set_defaults(func=cmd_backup)
+
+    reset = sub.add_parser(
+        "reset",
+        help="Discard key material whose private key does not open.",
+    )
+    reset.add_argument("--yes", action="store_true", help="Discard without asking.")
+    reset.add_argument(
+        "--force",
+        action="store_true",
+        help="Discard even when an encrypted cache still depends on these keys.",
+    )
+    reset.add_argument("--include-legacy", action="store_true", help=legacy_help)
+    reset.set_defaults(func=cmd_reset)
 
     args = parser.parse_args()
     if not getattr(args, "func", None):

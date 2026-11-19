@@ -104,7 +104,7 @@ class AppInfoCache:
                 self._discard_json_fallback()
                 return True
             except Exception as e:
-                logger.error(f"Error encrypting cache: {e}")
+                logger.exception(f"Error encrypting cache: {type(e).__name__}: {e}")
 
             try:
                 with open(self._json_loc, "w", encoding="utf-8") as f:

@@ -921,6 +921,41 @@ class TestQuantumEncryptorPath:
             enc.PersonalStandardEncryptor.load_private_key(SERVICE, APP)
 
 
+class TestUnreadableKeyMaterial:
+    """A store whose private key does not open must be visible, and discardable,
+    without a new passphrase being invented along the way."""
+
+    def test_a_matching_passphrase_opens(self, recording_keyring):
+        enc.PersonalStandardEncryptor.generate_and_store_keys(SERVICE, APP)
+        enc.clear_key_store_cache()
+        assert enc.private_key_error(SERVICE, APP) is None
+
+    def test_a_wrong_passphrase_is_an_invalid_tag(self, recording_keyring):
+        enc.PersonalStandardEncryptor.generate_and_store_keys(SERVICE, APP)
+        enc.keyring.set_password(SERVICE, namespaced_key(APP, "passphrase"), "not-the-passphrase")
+        enc.clear_key_store_cache()
+        assert enc.private_key_error(SERVICE, APP) == "InvalidTag"
+
+    def test_discard_removes_the_store_and_the_passphrase(self, recording_keyring):
+        enc.PersonalStandardEncryptor.generate_and_store_keys(SERVICE, APP)
+        enc.discard_key_material(SERVICE, APP)
+        assert enc.read_key_store(SERVICE, APP) is None
+        assert enc.peek_passphrase(SERVICE, APP) is None
+
+    def test_an_unreadable_keyring_raises_rather_than_reporting_absent(
+        self, recording_keyring, monkeypatch
+    ):
+        enc.PersonalStandardEncryptor.generate_and_store_keys(SERVICE, APP)
+        enc.clear_key_store_cache()
+
+        def locked(*_args):
+            raise RuntimeError("keychain locked")
+
+        monkeypatch.setattr(recording_keyring, "get_password", locked)
+        with pytest.raises(RuntimeError):
+            enc.private_key_error(SERVICE, APP)
+
+
 class TestPortabilityFallbacks:
     """Protokoll is an application without these helpers on its Utils.
 
