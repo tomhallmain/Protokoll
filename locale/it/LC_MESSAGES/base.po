@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: it Team <<EMAIL>>\n"
 "Language: it\n"
@@ -527,7 +527,7 @@ msgstr "Salva modifiche"
 
 #: src/ui/tracker_dialog.py:149
 msgid "Create Tracker"
-msgstr "Crea tracciatore"
+msgstr "Crea tracker"
 
 #: src/ui/tracker_dialog.py:161 src/ui/tracker_dialog.py:223
 msgid "Delete Tracker"
@@ -539,7 +539,7 @@ msgstr "Seleziona directory dei log"
 
 #: src/ui/tracker_dialog.py:224 test/ui/test_tracker_dialog.py:300
 msgid "Delete the tracker \"{0}\"?"
-msgstr "Eliminare il tracciatore \"{0}\"?"
+msgstr "Eliminare il tracker \"{0}\"?"
 
 #: src/ui/tracker_dialog.py:225 test/ui/test_tracker_dialog.py:301
 msgid ""

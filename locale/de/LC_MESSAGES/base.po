@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: de Team <<EMAIL>>\n"
 "Language: de\n"
@@ -189,7 +189,7 @@ msgstr "Aktuell: {0}"
 
 #: src/ui/main_window.py:288 src/ui/main_window.py:1339
 msgid "Clear Custom Editor"
-msgstr "Benutzerdefinierten Editor löschen"
+msgstr "Benutzerdefinierten Editor zurücksetzen"
 
 #: src/ui/main_window.py:301
 msgid "Load earlier lines"
@@ -271,7 +271,7 @@ msgstr "Angezeigte Zeilen"
 
 #: src/ui/main_window.py:840 src/ui/main_window.py:924
 msgid "Lines"
-msgstr "Linien"
+msgstr "Zeilen"
 
 #: src/ui/main_window.py:848
 msgid "Updated today"
@@ -462,7 +462,7 @@ msgstr "Möchten Sie wirklich den benutzerdefinierten Editor-Befehl löschen?"
 
 #: src/ui/main_window.py:1341
 msgid "This will revert to using the system default editor."
-msgstr "Dies wird wieder den systemstandardmäßigen Editor verwenden."
+msgstr "Dadurch wird wieder der Standard-Editor des Systems verwendet."
 
 #: src/ui/tracker_dialog.py:35 src/ui/tracker_dialog.py:45
 #: test/ui/test_tracker_dialog.py:44

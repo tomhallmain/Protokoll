@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ko Team <<EMAIL>>\n"
 "Language: ko\n"
@@ -359,7 +359,7 @@ msgstr "'{0}'에 대한 일치 항목을 찾을 수 없습니다 ({1}, {2})"
 
 #: src/ui/main_window.py:1204
 msgid "Failed to load tracker: {0}"
-msgstr "추적기를 불러오는 데 실패했습니다: {0}"
+msgstr "트래커를 불러오는 데 실패했습니다: {0}"
 
 #: src/ui/main_window.py:1236
 msgid "Failed to update tracker: {0}"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: es Team <<EMAIL>>\n"
 "Language: es\n"
@@ -132,8 +132,8 @@ msgstr ""
 #: src/ui/main_window.py:206
 msgid "Search all log files in the tracker (not just the selected file)"
 msgstr ""
-"Buscar en todos los archivos de registro del tracker (no solo en el archivo "
-"seleccionado)"
+"Buscar en todos los archivos de registro del rastreador (no solo en el "
+"archivo seleccionado)"
 
 #: src/ui/main_window.py:215
 msgid ""
@@ -526,7 +526,7 @@ msgstr "ID de la app:"
 
 #: src/ui/tracker_dialog.py:135
 msgid "Detected from the log file name"
-msgstr "Detectado desde el nombre del archivo de registro"
+msgstr "Detectado a partir del nombre del archivo de registro"
 
 #: src/ui/tracker_dialog.py:149
 msgid "Save Changes"
@@ -553,8 +553,8 @@ msgid ""
 "This removes the tracker and the directories it watches from Protokoll. The "
 "log files themselves are left where they are."
 msgstr ""
-"Esto elimina el tracker y los directorios que monitoriza de Protokoll. Los "
-"archivos de registro permanecen donde están."
+"Esto elimina el rastreador y los directorios que monitoriza de Protokoll. "
+"Los archivos de registro permanecen donde están."
 
 #: src/ui/tracker_dialog.py:252 src/ui/tracker_dialog.py:263
 msgid "Validation Error"

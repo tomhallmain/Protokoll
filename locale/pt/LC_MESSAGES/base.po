@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: pt Team <<EMAIL>>\n"
 "Language: pt\n"
@@ -381,7 +381,7 @@ msgstr "Falha ao carregar o rastreador: {0}"
 
 #: src/ui/main_window.py:1236
 msgid "Failed to update tracker: {0}"
-msgstr "Falha ao atualizar o tracker: {0}"
+msgstr "Falha ao atualizar o rastreador: {0}"
 
 #: src/ui/main_window.py:1244
 msgid "Failed to delete tracker: {0}"
@@ -552,7 +552,7 @@ msgid ""
 "This removes the tracker and the directories it watches from Protokoll. The "
 "log files themselves are left where they are."
 msgstr ""
-"Isso remove o tracker e os diretórios que ele monitoriza do Protokoll. Os "
+"Isso remove o rastreador e os diretórios que ele monitora do Protokoll. Os "
 "arquivos de registro permanecem onde estão."
 
 #: src/ui/tracker_dialog.py:252 src/ui/tracker_dialog.py:263
@@ -635,8 +635,8 @@ msgstr ""
 #: src/utils/file_handler.py:462
 msgid "This log is encrypted, and no key found for it opens it (tried: {0})."
 msgstr ""
-"Este registro está criptografado e nenhuma chave encontrada consegue abri‑lo"
-" (tentada: {0})."
+"Este registro está criptografado e nenhuma chave encontrada consegue abri-lo"
+" (tentado: {0})."
 
 #: src/utils/file_handler.py:514 src/utils/file_handler.py:543
 msgid "Empty zip archive"

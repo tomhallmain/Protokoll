@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ja Team <<EMAIL>>\n"
 "Language: ja\n"
@@ -172,7 +172,7 @@ msgstr "パスをクリップボードにコピー"
 
 #: src/ui/main_window.py:279
 msgid "Configure Custom Editor..."
-msgstr "カスタムエディターを構成..."
+msgstr "カスタムエディタを設定..."
 
 #: src/ui/main_window.py:286
 msgid "Current: {0}"
@@ -622,7 +622,7 @@ msgstr "パスはファイルではありません"
 
 #: src/utils/file_handler.py:655
 msgid "File is not readable"
-msgstr "ファイルが読み取りできません"
+msgstr "ファイルを読み取れません"
 
 #: src/utils/file_handler.py:660
 msgid "File is valid for viewing"

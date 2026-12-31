@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-11-07 21:10-0500\n"
+"PO-Revision-Date: 2026-12-30 22:46-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: fr Team <<EMAIL>>\n"
 "Language: fr\n"
@@ -228,7 +228,7 @@ msgstr "Aucun fichier journal trouvé dans les répertoires suivis."
 
 #: src/ui/main_window.py:490
 msgid "Add directories containing log files to this tracker."
-msgstr "Ajouter des répertoires contenant des fichiers journal à ce suivi."
+msgstr "Ajouter des répertoires contenant des fichiers journaux à ce tracker."
 
 #: src/ui/main_window.py:506
 msgid "Last modified"
@@ -378,7 +378,7 @@ msgstr "Aucun résultat trouvé pour '{0}' ({1}, {2})"
 
 #: src/ui/main_window.py:1204
 msgid "Failed to load tracker: {0}"
-msgstr "Échec du chargement du traqueur : {0}"
+msgstr "Échec du chargement du tracker : {0}"
 
 #: src/ui/main_window.py:1236
 msgid "Failed to update tracker: {0}"
@@ -536,7 +536,7 @@ msgstr "Enregistrer les modifications"
 
 #: src/ui/tracker_dialog.py:149
 msgid "Create Tracker"
-msgstr "Créer un suivi"
+msgstr "Créer un tracker"
 
 #: src/ui/tracker_dialog.py:161 src/ui/tracker_dialog.py:223
 msgid "Delete Tracker"
