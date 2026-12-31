@@ -64,6 +64,23 @@ def isolate_environment() -> str:
     return scratch
 
 
+def create_smoke_keys() -> None:
+    """Generate the smoke identity's keys if it has none; refuses any other identity.
+
+    The encryptor counts an environment passphrase as keys having existed, so it
+    refuses to generate them for an empty key store; force_new is its deliberate way
+    to start one. Only with no store, so nothing is purged.
+    """
+    from .encryptor import get_encryptor, read_key_store
+    from .globals import AppInfo
+
+    service, app_id = AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER
+    if service != SMOKE_SERVICE_NAME:
+        raise RuntimeError(f"Refusing to create keys outside the smoke identity: {service}:{app_id}")
+    if read_key_store(service, app_id) is None:
+        get_encryptor(service, app_id).generate_and_store_keys(service, app_id, force_new=True)
+
+
 class SmokeTest:
     """The checks, each logged on one line and run under guarded(), so one
     failure still lets the others report."""
@@ -147,18 +164,8 @@ class SmokeTest:
         import os
 
         from .app_info_cache import AppInfoCache
-        from .encryptor import get_encryptor, read_key_store
-        from .globals import AppInfo
 
-        service, app_id = AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER
-        if service != SMOKE_SERVICE_NAME:
-            raise RuntimeError(f"Refusing to create keys outside the smoke identity: {service}:{app_id}")
-        # The encryptor counts an environment passphrase as keys having existed,
-        # so it refuses to generate them for an empty key store; force_new is its
-        # deliberate way to start one. Only with no store, so nothing is purged.
-        if read_key_store(service, app_id) is None:
-            get_encryptor(service, app_id).generate_and_store_keys(service, app_id, force_new=True)
-
+        create_smoke_keys()
         directory = os.path.join(self.scratch, "cache_check")
         os.makedirs(directory, exist_ok=True)
         cache = AppInfoCache.for_directory(directory)

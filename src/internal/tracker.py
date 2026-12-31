@@ -16,6 +16,14 @@ logger = get_logger('internal.tracker')
 _LOG_NAME_DATE = re.compile(r'[_\-.]?\d{4}-\d{2}-\d{2}.*$')
 
 
+#: What the MCP server may hand out of a tracker's logs: nothing (the tracker is
+#: not even named), unencrypted logs, or encrypted ones too, decrypted.
+MCP_ACCESS_NONE = "none"
+MCP_ACCESS_PLAIN = "plain"
+MCP_ACCESS_ALL = "all"
+MCP_ACCESS_VALUES = (MCP_ACCESS_NONE, MCP_ACCESS_PLAIN, MCP_ACCESS_ALL)
+
+
 def app_identifier_from_log_name(file_path: str) -> str:
     """The app identifier a log file's name suggests: "sd_runner_2026-08-14.log.enc" -> "sd_runner"."""
     stem = os.path.basename(file_path).split('.')[0]
@@ -38,6 +46,7 @@ class Tracker:
         # means guessed per file: see log_key_candidates().
         self.log_encryption_service = ""
         self.log_encryption_app_id = ""
+        self.mcp_access = MCP_ACCESS_NONE
         # The name this tracker is stored under, so a rename replaces that
         # entry rather than leaving the tracker filed under both names.
         self._stored_name: Optional[str] = None
@@ -51,6 +60,7 @@ class Tracker:
             "log_directories": list(self.log_directories),  # Convert set to list for JSON serialization
             "log_encryption_service": self.log_encryption_service,
             "log_encryption_app_id": self.log_encryption_app_id,
+            "mcp_access": self.mcp_access,
         }
 
     @classmethod
@@ -61,6 +71,8 @@ class Tracker:
         tracker.log_directories = set(metadata.get("log_directories", []))
         tracker.log_encryption_service = metadata.get("log_encryption_service", "")
         tracker.log_encryption_app_id = metadata.get("log_encryption_app_id", "")
+        access = metadata.get("mcp_access")
+        tracker.mcp_access = access if access in MCP_ACCESS_VALUES else MCP_ACCESS_NONE
         return tracker
 
     def save_metadata(self) -> None:
@@ -113,6 +125,13 @@ class Tracker:
         """
         self.log_encryption_service = service_name.strip()
         self.log_encryption_app_id = app_identifier.strip()
+
+    def set_mcp_access(self, access: str) -> None:
+        """Set what the MCP server may read. Not saved on its own, as for
+        set_log_encryption()."""
+        if access not in MCP_ACCESS_VALUES:
+            raise ValueError(f"Unknown MCP access: {access!r}")
+        self.mcp_access = access
 
     def log_key_candidates(self, file_path: str) -> List[Tuple[str, str]]:
         """

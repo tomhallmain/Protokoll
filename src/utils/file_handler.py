@@ -246,7 +246,7 @@ class FileHandler:
                 return self._read_encrypted_log(file_path, file_info, key_candidates)
             # Handle compressed files
             if file_info["is_compressed"]:
-                content = self._read_compressed_file(file_path)
+                content = self._read_compressed_file(file_path, max_size)
             # Handle text files
             else:
                 encoding = self._detect_encoding(file_info.get("sample", b""))
@@ -524,40 +524,42 @@ class FileHandler:
 
         return bytes(tail), is_tail
 
-    def _read_compressed_file(self, file_path: str) -> str:
-        """Read compressed files with null byte handling."""
-        path = Path(file_path)
-        ext = path.suffix.lower()
-        
-        if ext == '.gz':
-            with gzip.open(file_path, 'rt', encoding='utf-8') as f:
-                return f.read()
-        
-        elif ext == '.bz2':
-            with bz2.open(file_path, 'rt', encoding='utf-8') as f:
-                return f.read()
-        
+    def _read_compressed_file(self, file_path: str, max_bytes: Optional[int] = None) -> str:
+        """Decompress a file whole. Raises ValueError for one that unpacks to more
+        than *max_bytes*, by default MAX_FILE_SIZE: its size on disk says little
+        about that."""
+        max_bytes = max_bytes or self.MAX_FILE_SIZE
+
+        def read_limited(stream) -> bytes:
+            content = bytearray()
+            while True:
+                chunk = stream.read(self.COMPRESSED_READ_CHUNK)
+                if not chunk:
+                    return bytes(content)
+                content.extend(chunk)
+                if len(content) > max_bytes:
+                    raise ValueError(_("Decompressed size exceeds limit ({0})").format(
+                        self.format_size(max_bytes)))
+
+        ext = Path(file_path).suffix.lower()
+        if ext in ('.gz', '.bz2'):
+            opener = gzip.open if ext == '.gz' else bz2.open
+            with opener(file_path, 'rb') as f:
+                text = read_limited(f).decode('utf-8')
+            return text.replace('\r\n', '\n').replace('\r', '\n')
+
         elif ext == '.zip':
             with zipfile.ZipFile(file_path, 'r') as zip_ref:
                 if not zip_ref.namelist():
                     raise ValueError(_("Empty zip archive"))
-                
                 for name in zip_ref.namelist():
                     if self.is_log_file(name) and not name.endswith('/'):
                         with zip_ref.open(name) as f:
-                            content = f.read()
-                            
-                            # Handle null bytes in zip content
-                            if b'\x00' in content:
-                                # Replace null bytes with replacement character
-                                content = content.replace(b'\x00', b'\xef\xbf\xbd')
-                                return content.decode('utf-8', errors='replace')
-                            return content.decode('utf-8', errors='replace')
-                
+                            return self._decode_bytes(read_limited(f), 'utf-8')
                 raise ValueError(_("No log files in zip"))
-        
+
         raise ValueError(_("Unsupported compression: {0}").format(ext))
-    
+
     def _detect_encoding(self, sample: bytes) -> str:
         """Detect encoding with null byte awareness."""
         if not sample:

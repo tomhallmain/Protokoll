@@ -4,11 +4,19 @@ import shutil
 import threading
 from typing import Any, Dict, List, Optional
 
-from .encryptor import decrypt_data_from_file, encrypt_data_to_file
+from .encryptor import decrypt_data_from_file, decrypt_with_existing_keys, encrypt_data_to_file
 from .globals import AppInfo
 from .logging_setup import get_logger
 
 logger = get_logger('utils.app_info_cache')
+
+
+class CacheUnavailable(Exception):
+    """The cache cannot be read in read-only mode. The message can name paths."""
+
+
+class ReadOnlyError(Exception):
+    """A change was attempted in read-only mode."""
 
 
 class AppInfoCache:
@@ -25,6 +33,12 @@ class AppInfoCache:
     once rather than storing per edit: every store re-encrypts everything, and
     the first one in a process also checks the keypair, which costs PBKDF2 at a
     million iterations.
+
+    With *read_only*, nothing on disk or in the keyring is created or changed, and
+    changing a value raises ReadOnlyError. Only the current cache is read: a backup
+    can hold access that has since been withdrawn. load() raises CacheUnavailable
+    when it cannot be read, and the instance is empty from then on; it can be
+    called again to pick up what another process has stored.
     """
 
     CACHE_FILENAME = "app_info_cache.enc"
@@ -56,7 +70,8 @@ class AppInfoCache:
         with cls._instances_lock:
             cls._instances.clear()
 
-    def __init__(self, directory: str):
+    def __init__(self, directory: str, read_only: bool = False):
+        self.read_only = read_only
         self._lock = threading.RLock()
         self._cache: Dict[str, Any] = {AppInfoCache.INFO_KEY: {}, AppInfoCache.TRACKERS_KEY: {}}
         self._dirty = False
@@ -64,6 +79,8 @@ class AppInfoCache:
         #: while it is set, so an unreadable cache is never overwritten by the
         #: empty one this instance would otherwise hold.
         self.load_error: Optional[str] = None
+        #: _disk_state() as of the last read in read-only mode.
+        self._loaded_state = None
         self._directory = directory
         self._cache_loc = os.path.join(directory, AppInfoCache.CACHE_FILENAME)
         self._json_loc = os.path.join(directory, AppInfoCache.JSON_FILENAME)
@@ -82,6 +99,7 @@ class AppInfoCache:
         could not be read at startup.
         """
         with self._lock:
+            self._require_writable()
             if self.load_error:
                 raise Exception(
                     f"Refusing to overwrite the cache at {self._cache_loc}, which could "
@@ -150,9 +168,53 @@ class AppInfoCache:
         )
         return json.loads(decrypted.decode('utf-8'))
 
+    def _require_writable(self) -> None:
+        if self.read_only:
+            raise ReadOnlyError("The application cache was opened read-only")
+
+    def _disk_state(self) -> tuple:
+        """Changes whenever the files load() reads do."""
+        state = []
+        for path in (self._cache_loc, self._json_loc):
+            try:
+                stat = os.stat(path)
+                state.append((stat.st_mtime_ns, stat.st_size))
+            except OSError:
+                state.append(None)
+        return tuple(state)
+
+    def load_if_changed(self) -> None:
+        """In read-only mode, load() again if another process has stored since, or if
+        the last attempt failed."""
+        with self._lock:
+            if self.load_error or self._disk_state() != self._loaded_state:
+                self.load()
+
+    def _load_read_only(self) -> None:
+        # Before reading, so that a change made meanwhile is noticed next time.
+        self._loaded_state = self._disk_state()
+        self._cache = {AppInfoCache.INFO_KEY: {}, AppInfoCache.TRACKERS_KEY: {}}
+        try:
+            # Present only while encryption fails, and then the newer of the two.
+            if os.path.exists(self._json_loc):
+                with open(self._json_loc, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+            else:
+                loaded = json.loads(decrypt_with_existing_keys(
+                    self._cache_loc, AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER).decode('utf-8'))
+            if not isinstance(loaded, dict):
+                raise ValueError("unexpected content")
+        except Exception as e:
+            self.load_error = f"{type(e).__name__}: {e}"
+            raise CacheUnavailable(f"Cannot read the application cache: {self.load_error}") from e
+        self._cache = loaded
+
     def load(self) -> None:
         with self._lock:
             self.load_error = None
+            if self.read_only:
+                self._load_read_only()
+                return
 
             if os.path.exists(self._json_loc):
                 logger.info("Detected JSON-format application cache, will attempt migration to encrypted store")
@@ -212,6 +274,7 @@ class AppInfoCache:
 
     def export_as_json(self, json_path: str = None) -> str:
         """Write the cache out unencrypted, for inspection or backup."""
+        self._require_writable()
         if json_path is None:
             json_path = self._json_loc
         with self._lock:
@@ -225,6 +288,7 @@ class AppInfoCache:
 
     def set(self, key: str, value: Any) -> None:
         with self._lock:
+            self._require_writable()
             if AppInfoCache.INFO_KEY not in self._cache:
                 self._cache[AppInfoCache.INFO_KEY] = {}
             self._cache[AppInfoCache.INFO_KEY][key] = value
@@ -232,6 +296,7 @@ class AppInfoCache:
 
     def remove(self, key: str) -> None:
         with self._lock:
+            self._require_writable()
             info = self._cache.get(AppInfoCache.INFO_KEY, {})
             if key in info:
                 del info[key]
@@ -255,11 +320,13 @@ class AppInfoCache:
 
     def set_tracker(self, name: str, metadata: Dict[str, Any]) -> None:
         with self._lock:
+            self._require_writable()
             self._get_trackers()[name] = dict(metadata)
             self._dirty = True
 
     def remove_tracker(self, name: str) -> None:
         with self._lock:
+            self._require_writable()
             if self._get_trackers().pop(name, None) is not None:
                 self._dirty = True
 

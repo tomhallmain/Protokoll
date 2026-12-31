@@ -19,6 +19,10 @@ _PEM_KEY = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----"
     r"(?:.{0,10000}?-----END [A-Z ]*PRIVATE KEY-----|(?:\s*[A-Za-z0-9+/=]{16,})*)", re.DOTALL)
 
+# The rest of a key whose start is on an earlier page.
+_PEM_KEY_END = re.compile(
+    r"\A(?:[A-Za-z0-9+/=]+\r?\n)+-----END [A-Z ]*PRIVATE KEY-----")
+
 # The rest of the line belongs to these headers. Quotes and an arrow allow for a
 # logged Python or Ruby dictionary; a closing quote ends the value.
 _HEADER = re.compile(
@@ -58,8 +62,10 @@ def _chunks(text: str) -> Iterator[str]:
 
 def redact(text: str) -> Tuple[str, int]:
     """*text* with recognized credentials masked, and how many were."""
-    # The one pattern that spans lines, so it needs the text as a whole.
+    # Keys span lines, so these patterns need the text as a whole.
     text, total = _PEM_KEY.subn(MASK, text)
+    text, count = _PEM_KEY_END.subn(MASK, text)
+    total += count
     parts = []
     for chunk in _chunks(text):
         masked, count = _redact_lines(chunk)

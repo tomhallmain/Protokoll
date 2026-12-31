@@ -59,6 +59,7 @@ def test_get_tracker_data_reflects_current_form_state(qtbot, tmp_path):
         "log_directories": [str(tmp_path)],
         "log_encryption_service": "",
         "log_encryption_app_id": "",
+        "mcp_access": "none",
     }
 
 
@@ -303,3 +304,11 @@ def test_the_confirmation_names_the_tracker_and_spares_the_log_files(qtbot, monk
     # The destructive answer is never the one a stray Enter picks.
     assert asked[0]["default"] == QMessageBox.StandardButton.No
 
+
+@pytest.mark.parametrize("access", ["none", "plain", "all"])
+def test_edit_mode_shows_and_returns_the_mcp_access(qtbot, access):
+    tracker = Tracker("my-app")
+    tracker.set_mcp_access(access)
+    dialog = TrackerDialog(tracker=tracker)
+    qtbot.addWidget(dialog)
+    assert dialog.get_tracker_data()["mcp_access"] == access

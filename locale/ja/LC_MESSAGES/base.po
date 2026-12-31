@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-12-31 12:54-0500\n"
+"PO-Revision-Date: 2026-12-31 14:13-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: ja Team <<EMAIL>>\n"
 "Language: ja\n"
@@ -156,13 +156,13 @@ msgstr "ログが空です。"
 msgid "None of the logs can be read."
 msgstr "どのログも読み取れません。"
 
-#: src/internal/log_directory_finder.py:113 src/internal/tracker.py:75
-#: src/internal/tracker.py:101 src/ui/tracker_dialog.py:264
+#: src/internal/log_directory_finder.py:113 src/internal/tracker.py:87
+#: src/internal/tracker.py:113 src/ui/tracker_dialog.py:283
 msgid "Directory does not exist: {0}"
 msgstr "ディレクトリが存在しません: {0}"
 
-#: src/internal/log_directory_finder.py:115 src/internal/tracker.py:78
-#: src/internal/tracker.py:103
+#: src/internal/log_directory_finder.py:115 src/internal/tracker.py:90
+#: src/internal/tracker.py:115
 msgid "Path is not a directory: {0}"
 msgstr "パスはディレクトリではありません: {0}"
 
@@ -190,10 +190,30 @@ msgstr "カスタムディレクトリが削除されました: {0}"
 msgid "Error removing custom directory: {0}"
 msgstr "カスタムディレクトリの削除エラー: {0}"
 
-#: src/internal/log_search.py:57 src/ui/main_window.py:812
-#: src/ui/main_window.py:870
+#: src/internal/log_search.py:57 src/ui/main_window.py:813
+#: src/ui/main_window.py:871
 msgid "Unknown error"
 msgstr "不明なエラー"
+
+#: src/mcp_server/launch.py:57
+msgid ""
+"The MCP server runs from a source checkout only, not from the built "
+"application."
+msgstr "MCP サーバーはビルド済みアプリではなく、元のチェックアウトからのみ実行されます。"
+
+#: src/mcp_server/launch.py:59
+msgid ""
+"The MCP server needs Python 3.11 or later and the MCP SDK. Install it with: "
+"python -m pip install -r requirements-mcp.txt"
+msgstr ""
+"MCPサーバーにはPython 3.11以降とMCP SDKが必要です。次のコマンドでインストールしてください: python -m pip "
+"install -r requirements-mcp.txt"
+
+#: src/mcp_server/launch.py:71
+msgid ""
+"Protokoll's settings cannot be read. Start the app once, then try again. "
+"({0})"
+msgstr "Protokoll の設定を読み取れません。アプリを一度起動してから、再度お試しください。({0})"
 
 #: src/ui/find_log_dirs_dialog.py:56
 msgid "Find Log Directories for {0}"
@@ -216,7 +236,7 @@ msgid "Add Selected"
 msgstr "選択項目を追加"
 
 #: src/ui/find_log_dirs_dialog.py:105 src/ui/llm_settings_dialog.py:166
-#: src/ui/tracker_dialog.py:154
+#: src/ui/tracker_dialog.py:172
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -712,7 +732,7 @@ msgstr "カスタムエディタを設定..."
 msgid "Current: {0}"
 msgstr "現在: {0}"
 
-#: src/ui/main_window.py:298 src/ui/main_window.py:1376
+#: src/ui/main_window.py:298 src/ui/main_window.py:1378
 msgid "Clear Custom Editor"
 msgstr "カスタムエディタをクリア"
 
@@ -752,313 +772,313 @@ msgstr "以前の行を読み込む"
 msgid "Load the part of the file before what is shown"
 msgstr "表示されている部分より前のファイルの領域を読み込む"
 
-#: src/ui/main_window.py:441 src/ui/main_window.py:1241
-#: src/ui/main_window.py:1273 src/ui/main_window.py:1281
-#: src/ui/main_window.py:1499
+#: src/ui/main_window.py:442 src/ui/main_window.py:1242
+#: src/ui/main_window.py:1275 src/ui/main_window.py:1283
+#: src/ui/main_window.py:1501
 msgid "Error"
 msgstr "エラー"
 
-#: src/ui/main_window.py:441
+#: src/ui/main_window.py:442
 msgid "Failed to create tracker: {0}"
 msgstr "トラッカーの作成に失敗しました: {0}"
 
-#: src/ui/main_window.py:495
+#: src/ui/main_window.py:496
 msgid "Path: {0}"
 msgstr "パス: {0}"
 
-#: src/ui/main_window.py:496 src/ui/main_window.py:889
-#: src/ui/main_window.py:978
+#: src/ui/main_window.py:497 src/ui/main_window.py:890
+#: src/ui/main_window.py:979
 msgid "Size: {0}"
 msgstr "サイズ: {0}"
 
-#: src/ui/main_window.py:499
+#: src/ui/main_window.py:500
 msgid "Warnings:"
 msgstr "警告:"
 
-#: src/ui/main_window.py:523 src/ui/main_window.py:1185
+#: src/ui/main_window.py:524 src/ui/main_window.py:1186
 msgid "No log files found in the tracked directories."
 msgstr "追跡されたディレクトリにログファイルが見つかりませんでした。"
 
-#: src/ui/main_window.py:524
+#: src/ui/main_window.py:525
 msgid "Add directories containing log files to this tracker."
 msgstr "ログファイルを含むディレクトリをこのトラッカーに追加する。"
 
-#: src/ui/main_window.py:540
+#: src/ui/main_window.py:541
 msgid "Last modified"
 msgstr "最終更新"
 
-#: src/ui/main_window.py:574 test/ui/test_log_viewing.py:124
+#: src/ui/main_window.py:575 test/ui/test_log_viewing.py:124
 msgid "⚠️  File contains a very long line. Showing first 10KB:"
 msgstr "⚠️  ファイルに非常に長い行が含まれています。最初の10KBを表示しています:"
 
-#: src/ui/main_window.py:582
+#: src/ui/main_window.py:583
 msgid "... (truncated, original length: {0} characters)"
 msgstr "...（省略、元の長さ: {0} 文字）"
 
-#: src/ui/main_window.py:651
+#: src/ui/main_window.py:652
 msgid "Loading {0}..."
 msgstr "読み込み中 {0}..."
 
-#: src/ui/main_window.py:806
+#: src/ui/main_window.py:807
 msgid ""
 "The file has changed since it was shown, so it is shown again from its end."
 msgstr "ファイルは表示後に変更されたため、末尾から再度表示されます。"
 
-#: src/ui/main_window.py:811
+#: src/ui/main_window.py:812
 msgid "Could not load earlier lines: {0}"
 msgstr "以前の行を読み込めませんでした: {0}"
 
-#: src/ui/main_window.py:861
+#: src/ui/main_window.py:862
 msgid "⚠️  Cannot display file: {0}"
 msgstr "⚠️  ファイルを表示できません: {0}"
 
-#: src/ui/main_window.py:870 src/ui/main_window.py:1216
+#: src/ui/main_window.py:871 src/ui/main_window.py:1217
 msgid "❌ Error reading file: {0}"
 msgstr "❌ ファイル読み取りエラー: {0}"
 
-#: src/ui/main_window.py:875
+#: src/ui/main_window.py:876
 msgid "Lines shown"
 msgstr "表示されている行"
 
-#: src/ui/main_window.py:875 src/ui/main_window.py:959
+#: src/ui/main_window.py:876 src/ui/main_window.py:960
 msgid "Lines"
 msgstr "行"
 
-#: src/ui/main_window.py:883
+#: src/ui/main_window.py:884
 msgid "Updated today"
 msgstr "本日更新"
 
-#: src/ui/main_window.py:891 src/ui/main_window.py:967
+#: src/ui/main_window.py:892 src/ui/main_window.py:968
 msgid "Unknown"
 msgstr "不明"
 
-#: src/ui/main_window.py:899
+#: src/ui/main_window.py:900
 msgid "the decompressed contents"
 msgstr "解凍された内容"
 
-#: src/ui/main_window.py:901
+#: src/ui/main_window.py:902
 msgid "the decrypted contents"
 msgstr "復号された内容"
 
-#: src/ui/main_window.py:905
+#: src/ui/main_window.py:906
 msgid ""
 "⏱️  Showing the last {0} of {1}. Earlier lines are not loaded - open the "
 "file in an editor to see them."
 msgstr "⏱️  最後の {0}/{1} を表示しています。以前の行は読み込まれていません – エディタでファイルを開いて確認してください。"
 
-#: src/ui/main_window.py:911
+#: src/ui/main_window.py:912
 msgid "Use \"Load earlier lines\" above to see more."
 msgstr "上の「以前の行を読み込む」を使用すると、さらに表示できます。"
 
-#: src/ui/main_window.py:915
+#: src/ui/main_window.py:916
 msgid "📦 Compressed file detected"
 msgstr "📦 圧縮ファイルが検出されました"
 
-#: src/ui/main_window.py:918 test/ui/test_log_viewing.py:178
+#: src/ui/main_window.py:919 test/ui/test_log_viewing.py:178
 msgid "🔒 Encrypted log, decrypted for viewing"
 msgstr "🔒 暗号化されたログ、閲覧のために復号化"
 
-#: src/ui/main_window.py:921
+#: src/ui/main_window.py:922
 msgid "⚠️  {0} record(s) could not be decrypted and are not shown"
 msgstr "⚠️  {0} 件のレコードを復号できず、表示されません"
 
-#: src/ui/main_window.py:1021
+#: src/ui/main_window.py:1022
 msgid "Invalid regular expression: {0}"
 msgstr "無効な正規表現: {0}"
 
-#: src/ui/main_window.py:1065
+#: src/ui/main_window.py:1066
 msgid "regex"
 msgstr "正規表現"
 
-#: src/ui/main_window.py:1065
+#: src/ui/main_window.py:1066
 msgid "plain text"
 msgstr "プレーンテキスト"
 
-#: src/ui/main_window.py:1066
+#: src/ui/main_window.py:1067
 msgid "limit to line start"
 msgstr "行頭に限定"
 
-#: src/ui/main_window.py:1066
+#: src/ui/main_window.py:1067
 msgid "full line"
 msgstr "全行"
 
-#: src/ui/main_window.py:1072 test/ui/test_search.py:216
+#: src/ui/main_window.py:1073 test/ui/test_search.py:216
 #: test/ui/test_search.py:416
 msgid "File: {0} Found {1} matches"
 msgstr "ファイル: {0} {1} 件の一致が見つかりました"
 
-#: src/ui/main_window.py:1083
+#: src/ui/main_window.py:1084
 msgid "Skipped {0} file(s):"
 msgstr "スキップされた {0} ファイル:"
 
-#: src/ui/main_window.py:1097
+#: src/ui/main_window.py:1098
 msgid "Found {0} matches in {1} file(s) (searched {2} file(s))"
 msgstr "見つかった {0} 件の一致が {1} ファイルで（検索した {2} ファイル）"
 
-#: src/ui/main_window.py:1106
+#: src/ui/main_window.py:1107
 msgid "{0} ({1} match(es))"
 msgstr "{0}（{1} 件の一致）"
 
-#: src/ui/main_window.py:1151
+#: src/ui/main_window.py:1152
 msgid "Searching..."
 msgstr "検索中..."
 
-#: src/ui/main_window.py:1177
+#: src/ui/main_window.py:1178
 msgid "❌ Search failed: {0}"
 msgstr "❌ 検索に失敗しました: {0}"
 
-#: src/ui/main_window.py:1199
+#: src/ui/main_window.py:1200
 msgid "No matches found for '{0}' across {1} file(s) ({2}, {3})"
 msgstr "「{0}」について、{1} ファイルで一致が見つかりませんでした（{2}、{3}）"
 
-#: src/ui/main_window.py:1211
+#: src/ui/main_window.py:1212
 msgid "⚠️  Cannot search file: {0}"
 msgstr "⚠️  ファイルを検索できません: {0}"
 
-#: src/ui/main_window.py:1229
+#: src/ui/main_window.py:1230
 msgid "No matches found for '{0}' ({1}, {2})"
 msgstr "「{0}」の一致が見つかりません ({1}, {2})"
 
-#: src/ui/main_window.py:1241
+#: src/ui/main_window.py:1242
 msgid "Failed to load tracker: {0}"
 msgstr "トラッカーの読み込みに失敗しました: {0}"
 
-#: src/ui/main_window.py:1273
+#: src/ui/main_window.py:1275
 msgid "Failed to update tracker: {0}"
 msgstr "トラッカーの更新に失敗しました: {0}"
 
-#: src/ui/main_window.py:1281
+#: src/ui/main_window.py:1283
 msgid "Failed to delete tracker: {0}"
 msgstr "トラッカーの削除に失敗しました: {0}"
 
-#: src/ui/main_window.py:1293
+#: src/ui/main_window.py:1295
 msgid "Deleted tracker \"{0}\""
 msgstr "トラッカー「{0}」を削除しました"
 
-#: src/ui/main_window.py:1306 src/ui/main_window.py:1319
-#: src/ui/main_window.py:1329
+#: src/ui/main_window.py:1308 src/ui/main_window.py:1321
+#: src/ui/main_window.py:1331
 msgid "No File Selected"
 msgstr "ファイルが選択されていません"
 
-#: src/ui/main_window.py:1306 src/ui/main_window.py:1319
+#: src/ui/main_window.py:1308 src/ui/main_window.py:1321
 msgid "Please select a log file to open in the editor."
 msgstr "エディタで開くログファイルを選択してください。"
 
-#: src/ui/main_window.py:1313 src/ui/main_window.py:1323
+#: src/ui/main_window.py:1315 src/ui/main_window.py:1325
 msgid "Opening in editor"
 msgstr "エディタで開く"
 
-#: src/ui/main_window.py:1329
+#: src/ui/main_window.py:1331
 msgid "Please select a log file to copy its path."
 msgstr "パスをコピーするために、ログファイルを選択してください。"
 
-#: src/ui/main_window.py:1334
+#: src/ui/main_window.py:1336
 msgid "Path copied to clipboard"
 msgstr "パスがクリップボードにコピーされました"
 
-#: src/ui/main_window.py:1342
+#: src/ui/main_window.py:1344
 msgid "Configure Custom Editor"
 msgstr "カスタムエディタを構成する"
 
-#: src/ui/main_window.py:1343
+#: src/ui/main_window.py:1345
 msgid ""
 "Enter custom editor command (use {filepath} as placeholder for file path):"
 msgstr "カスタムエディタコマンドを入力してください（{filepath} をファイルパスのプレースホルダーとして使用）:"
 
-#: src/ui/main_window.py:1344
+#: src/ui/main_window.py:1346
 msgid "Examples:"
 msgstr "例："
 
-#: src/ui/main_window.py:1354
+#: src/ui/main_window.py:1356
 msgid "Invalid Command"
 msgstr "無効なコマンド"
 
-#: src/ui/main_window.py:1355
+#: src/ui/main_window.py:1357
 msgid ""
 "The command must contain {filepath} as a placeholder for the file path."
 msgstr "コマンドには、ファイルパスのプレースホルダーとして {filepath} を含める必要があります。"
 
-#: src/ui/main_window.py:1360
+#: src/ui/main_window.py:1362
 msgid "Executable Not Found"
 msgstr "実行ファイルが見つかりません"
 
-#: src/ui/main_window.py:1361
+#: src/ui/main_window.py:1363
 msgid "The executable '{0}' was not found in your system PATH."
 msgstr "実行可能ファイル「{0}」がシステムのPATHに見つかりませんでした。"
 
-#: src/ui/main_window.py:1362
+#: src/ui/main_window.py:1364
 msgid "Do you want to save this command anyway?"
 msgstr "このコマンドをそれでも保存しますか？"
 
-#: src/ui/main_window.py:1368
+#: src/ui/main_window.py:1370
 msgid "Custom editor saved"
 msgstr "カスタムエディタが保存されました"
 
-#: src/ui/main_window.py:1372 src/ui/main_window.py:1383
+#: src/ui/main_window.py:1374 src/ui/main_window.py:1385
 msgid "Custom editor cleared"
 msgstr "カスタムエディタがクリアされました"
 
-#: src/ui/main_window.py:1377
+#: src/ui/main_window.py:1379
 msgid "Are you sure you want to clear the custom editor command?"
 msgstr "カスタムエディタコマンドをクリアしてもよろしいですか？"
 
-#: src/ui/main_window.py:1378
+#: src/ui/main_window.py:1380
 msgid "This will revert to using the system default editor."
 msgstr "これにより、システムのデフォルトエディタが使用されます。"
 
-#: src/ui/main_window.py:1390 test/ui/test_log_chat_window.py:305
+#: src/ui/main_window.py:1392 test/ui/test_log_chat_window.py:305
 msgid "Select a log file first."
 msgstr "まずログファイルを選択してください。"
 
-#: src/ui/main_window.py:1391
+#: src/ui/main_window.py:1393
 msgid "Ask a language model about the selected log file"
 msgstr "選択したログファイルについて言語モデルに質問する"
 
-#: src/ui/main_window.py:1393
+#: src/ui/main_window.py:1395
 msgid "Select a tracker with log files first."
 msgstr "まず、ログファイルのあるトラッカーを選択してください。"
 
-#: src/ui/main_window.py:1394
+#: src/ui/main_window.py:1396
 msgid "Ask a language model about all log files of this tracker together"
 msgstr "このトラッカーのすべてのログファイルをまとめて言語モデルに質問する"
 
-#: src/ui/main_window.py:1396
+#: src/ui/main_window.py:1398
 msgid "Select text in the log viewer first."
 msgstr "まずログビューアーでテキストを選択してください。"
 
-#: src/ui/main_window.py:1397
+#: src/ui/main_window.py:1399
 msgid "Ask a language model about the text selected in the log viewer"
 msgstr "ログビューアで選択したテキストについて言語モデルに質問する"
 
-#: src/ui/main_window.py:1399
+#: src/ui/main_window.py:1401
 msgid "Search for something first."
 msgstr "まず検索してください。"
 
-#: src/ui/main_window.py:1400
+#: src/ui/main_window.py:1402
 msgid "Ask a language model about the entries the search found"
 msgstr "言語モデルに検索で見つかったエントリについて質問する"
 
-#: src/ui/main_window.py:1403 test/ui/test_log_chat_window.py:300
+#: src/ui/main_window.py:1405 test/ui/test_log_chat_window.py:300
 msgid "Enable the LLM features in the LLM settings first."
 msgstr "まず LLM 設定で LLM 機能を有効にしてください。"
 
-#: src/ui/main_window.py:1444
+#: src/ui/main_window.py:1446
 msgid "All logs of {0}"
 msgstr "{0} のすべてのログ"
 
-#: src/ui/main_window.py:1461
+#: src/ui/main_window.py:1463
 msgid "Selection from {0}"
 msgstr "{0} からの選択"
 
-#: src/ui/main_window.py:1461
+#: src/ui/main_window.py:1463
 msgid "Selection"
 msgstr "選択"
 
-#: src/ui/main_window.py:1469
+#: src/ui/main_window.py:1471
 msgid "Search results for \"{0}\""
 msgstr "「{0}」の検索結果"
 
-#: src/ui/main_window.py:1475
+#: src/ui/main_window.py:1477
 msgid "LLM settings saved"
 msgstr "LLM 設定を保存しました"
 
@@ -1122,37 +1142,62 @@ msgstr "アプリID:"
 msgid "Detected from the log file name"
 msgstr "ログファイル名から検出"
 
-#: src/ui/tracker_dialog.py:149
+#: src/ui/tracker_dialog.py:140
+msgid "Access for AI assistants (MCP)"
+msgstr "AI アシスタント用のアクセス (MCP)"
+
+#: src/ui/tracker_dialog.py:145
+msgid ""
+"Lets programs that use Protokoll's MCP server read this tracker's logs. They"
+" pass the contents to the language model they use, which can be a provider "
+"on the internet."
+msgstr ""
+"Protokoll の MCP "
+"サーバーを使用するプログラムが、このトラッカーのログを読み取れるようにします。それらは内容を、使用している言語モデルに渡します。そのモデルはインターネット上のプロバイダであるかもしれません。"
+
+#: src/ui/tracker_dialog.py:152
+msgid "No access"
+msgstr "アクセス不可"
+
+#: src/ui/tracker_dialog.py:153
+msgid "Unencrypted logs"
+msgstr "暗号化されていないログ"
+
+#: src/ui/tracker_dialog.py:154
+msgid "All logs, encrypted ones decrypted"
+msgstr "すべてのログ、暗号化されたログを復号"
+
+#: src/ui/tracker_dialog.py:167
 msgid "Save Changes"
 msgstr "変更を保存"
 
-#: src/ui/tracker_dialog.py:149
+#: src/ui/tracker_dialog.py:167
 msgid "Create Tracker"
 msgstr "トラッカーを作成"
 
-#: src/ui/tracker_dialog.py:161 src/ui/tracker_dialog.py:223
+#: src/ui/tracker_dialog.py:179 src/ui/tracker_dialog.py:241
 msgid "Delete Tracker"
 msgstr "トラッカーを削除"
 
-#: src/ui/tracker_dialog.py:195
+#: src/ui/tracker_dialog.py:213
 msgid "Select Log Directory"
 msgstr "ログディレクトリを選択"
 
-#: src/ui/tracker_dialog.py:224 test/ui/test_tracker_dialog.py:300
+#: src/ui/tracker_dialog.py:242 test/ui/test_tracker_dialog.py:301
 msgid "Delete the tracker \"{0}\"?"
 msgstr "トラッカー「{0}」を削除しますか？"
 
-#: src/ui/tracker_dialog.py:225 test/ui/test_tracker_dialog.py:301
+#: src/ui/tracker_dialog.py:243 test/ui/test_tracker_dialog.py:302
 msgid ""
 "This removes the tracker and the directories it watches from Protokoll. The "
 "log files themselves are left where they are."
 msgstr "これにより、トラッカーとその監視対象ディレクトリがProtokollから削除されます。ログファイル自体はそのまま残ります。"
 
-#: src/ui/tracker_dialog.py:252 src/ui/tracker_dialog.py:263
+#: src/ui/tracker_dialog.py:271 src/ui/tracker_dialog.py:282
 msgid "Validation Error"
 msgstr "検証エラー"
 
-#: src/ui/tracker_dialog.py:253
+#: src/ui/tracker_dialog.py:272
 msgid "Please enter a tracker name."
 msgstr "トラッカー名を入力してください。"
 
@@ -1174,7 +1219,7 @@ msgstr "バイナリ検出に失敗しました"
 
 #: src/utils/file_handler.py:171 src/utils/file_handler.py:242
 #: src/utils/file_handler.py:291 src/utils/file_handler.py:359
-#: src/utils/file_handler.py:658 test/unit/test_log_search.py:50
+#: src/utils/file_handler.py:660 test/unit/test_log_search.py:50
 msgid "File may contain corrupted data or non-text content"
 msgstr "ファイルに破損したデータまたは非テキストコンテンツが含まれている可能性があります"
 
@@ -1198,11 +1243,11 @@ msgid "Encoding error: {0}"
 msgstr "エンコードエラー: {0}"
 
 #: src/utils/file_handler.py:361 src/utils/file_handler.py:365
-#: test/unit/test_file_handler.py:314
+#: test/unit/test_file_handler.py:316
 msgid "Only a plain text file can be read from part way through."
 msgstr "途中から読み取れるのはプレーンテキストファイルのみです。"
 
-#: src/utils/file_handler.py:429 test/unit/test_file_handler.py:476
+#: src/utils/file_handler.py:429 test/unit/test_file_handler.py:478
 msgid "This file does not contain any readable encrypted log records."
 msgstr "このファイルには、読み取り可能な暗号化されたログレコードが含まれていません。"
 
@@ -1212,7 +1257,7 @@ msgid ""
 "settings to the ones the app writing this log uses."
 msgstr "このトラッカーの設定で「暗号化されたログ」項目に、ログを書き込むアプリが使用しているサービス名とアプリIDを設定してください。"
 
-#: src/utils/file_handler.py:459 test/unit/test_file_handler.py:425
+#: src/utils/file_handler.py:459 test/unit/test_file_handler.py:427
 msgid ""
 "This log is encrypted, and there is no service name and app ID to look up "
 "its key with."
@@ -1222,27 +1267,31 @@ msgstr "このログは暗号化されており、キーを検索するための
 msgid "This log is encrypted, and no key found for it opens it (tried: {0})."
 msgstr "このログは暗号化されており、開く鍵が見つかりませんでした（試したキー: {0}）。"
 
-#: src/utils/file_handler.py:514 src/utils/file_handler.py:543
+#: src/utils/file_handler.py:514 src/utils/file_handler.py:554
 msgid "Empty zip archive"
 msgstr "空のZIPアーカイブ"
 
-#: src/utils/file_handler.py:521 src/utils/file_handler.py:557
+#: src/utils/file_handler.py:521 src/utils/file_handler.py:559
 msgid "No log files in zip"
 msgstr "ZIP内にログファイルがありません"
 
-#: src/utils/file_handler.py:523 src/utils/file_handler.py:559
+#: src/utils/file_handler.py:523 src/utils/file_handler.py:561
 msgid "Unsupported compression: {0}"
 msgstr "サポートされていない圧縮形式: {0}"
 
-#: src/utils/file_handler.py:652
+#: src/utils/file_handler.py:541 test/unit/test_file_handler.py:521
+msgid "Decompressed size exceeds limit ({0})"
+msgstr "解凍されたサイズが制限を超えています ({0})"
+
+#: src/utils/file_handler.py:654
 msgid "Path is not a file"
 msgstr "パスはファイルではありません"
 
-#: src/utils/file_handler.py:655
+#: src/utils/file_handler.py:657
 msgid "File is not readable"
 msgstr "ファイルを読み取れません"
 
-#: src/utils/file_handler.py:660
+#: src/utils/file_handler.py:662
 msgid "File is valid for viewing"
 msgstr "ファイルは閲覧可能です"
 
@@ -1291,12 +1340,12 @@ msgstr "ファイルを開く際の予期しないエラー: {0}"
 msgid "Reload the shown log file automatically when it changes"
 msgstr "表示されているログファイルが変更されたら自動的に再読み込み"
 
-#: src/ui/main_window.py:723
+#: src/ui/main_window.py:724
 msgid ""
 "Auto-refresh is paused for {0}: at {1} it is too large to read in full on "
 "every change. Use Refresh to reload it."
 msgstr "自動更新は {0} のため一時停止中です: {1} では変更ごとに全体を読むには大きすぎます。更新を使用して再読み込みしてください。"
 
-#: src/ui/main_window.py:1495 test/ui/test_main_window_source_drift.py:25
+#: src/ui/main_window.py:1497 test/ui/test_main_window_source_drift.py:25
 msgid "This build differs from its source checkout. Details are in the log."
 msgstr "このビルドは元のチェックアウトと異なります。詳細はログにあります。"

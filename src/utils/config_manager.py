@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ..internal.log_entries import DEFAULT_MAX_ENTRY_LINES
-from ..utils.app_info_cache import AppInfoCache
+from ..utils.app_info_cache import AppInfoCache, ReadOnlyError
 from ..utils.encryptor import KEY_STORE_DIR_ENV_VAR
 from ..utils.file_handler import FileHandler
 from ..utils.logging_setup import get_logger
@@ -68,7 +68,11 @@ class ConfigManager:
     LEGACY_TRACKERS_DIRNAME = "trackers"
     LEGACY_CUSTOM_LOG_DIRS_FILENAME = "custom_log_dirs.json"
 
-    def __init__(self):
+    def __init__(self, read_only: bool = False):
+        """With *read_only*, nothing is created, migrated or written: a change
+        raises ReadOnlyError, and a cache that cannot be read CacheUnavailable.
+        For a process that runs beside the app."""
+        self.read_only = read_only
         self.app_name = "Protokoll"
         self.config_dir = Path(os.path.expanduser("~")) / ".protokoll"
         self.config_file = self.config_dir / "config.json"
@@ -77,8 +81,9 @@ class ConfigManager:
         self.cache_dir = Path(os.environ.get(KEY_STORE_DIR_ENV_VAR) or self.config_dir)
 
         # Create necessary directories
-        self.config_dir.mkdir(parents=True, exist_ok=True)
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        if not read_only:
+            self.config_dir.mkdir(parents=True, exist_ok=True)
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         # The default for every config.json setting. get() falls back to these,
         # so callers don't pass their own.
@@ -133,6 +138,10 @@ class ConfigManager:
         }
 
         self.config = self.load_config()
+        if read_only:
+            # Its own instance: the shared one writes.
+            self.app_info_cache = AppInfoCache(str(self.cache_dir), read_only=True)
+            return
         self.app_info_cache = AppInfoCache.for_directory(str(self.cache_dir))
         self._migrate_plaintext_state()
 
@@ -161,8 +170,13 @@ class ConfigManager:
                 merged[key] = value
         return merged
 
+    def _require_writable(self) -> None:
+        if self.read_only:
+            raise ReadOnlyError("The configuration was opened read-only")
+
     def save_config(self) -> None:
         """Save current configuration to file"""
+        self._require_writable()
         try:
             with open(self.config_file, 'w', encoding='utf-8') as f:
                 json.dump(self.config, f, indent=4)
@@ -202,6 +216,7 @@ class ConfigManager:
 
     def set(self, key: str, value: Any) -> None:
         """Set configuration value"""
+        self._require_writable()
         if self._is_cache_key(key):
             self.app_info_cache.set(key, value)
             return
@@ -220,6 +235,7 @@ class ConfigManager:
 
         Raises OSError, with nothing changed, if the file cannot be written.
         """
+        self._require_writable()
         updated = copy.deepcopy(self.config)
         for key, value in values.items():
             if self._is_cache_key(key):

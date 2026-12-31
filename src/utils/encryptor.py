@@ -2012,6 +2012,27 @@ def decrypt_data_from_file(encrypted_file: str, service_name: str, app_identifie
         service_name=service_name, app_identifier=app_identifier)
     return encryptor.decrypt_data_from_file(private_key, encrypted_file)
 
+
+def decrypt_with_existing_keys(encrypted_file: str, service_name: str, app_identifier: str) -> bytes:
+    """Decrypt data without creating, migrating or writing any key material.
+
+    decrypt_data_from_file() stores a new passphrase when it finds none, and moves
+    pre-consolidation keychain items into a key store. Raises KeyMaterialError
+    where either would be needed.
+    """
+    if read_key_store(service_name, app_identifier) is None:
+        raise KeyMaterialError(
+            f"No readable key store at {key_store_path(service_name, app_identifier)}")
+    passphrase = peek_passphrase(service_name, app_identifier)
+    if not passphrase:
+        raise KeyMaterialError("The passphrase for the key store is missing or cannot be read")
+    with _key_store_lock:
+        # Decryption takes it from here, so a keyring that fails to answer a second
+        # time does not look like one without a passphrase.
+        _passphrase_cache[(service_name, app_identifier)] = passphrase
+    return decrypt_data_from_file(encrypted_file, service_name, app_identifier)
+
+
 def encrypt_file(
     input_file: str,
     output_file: str,

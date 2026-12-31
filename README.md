@@ -16,6 +16,7 @@ A desktop application for managing and viewing log files across different projec
 - Project-based log organization
 - Advanced log viewing and searching capabilities
 - Optional log analysis with a language model, local or hosted
+- Optional MCP server, so AI assistants can find and read the logs you share
 - Persistent session state (remembers last selected tracker and log file)
 
 ## Installation
@@ -113,6 +114,42 @@ the requests to servers on other machines.
 
 The API key is kept in the encrypted key store. Storing one also triggers the automatic
 backup described above.
+
+## MCP server for AI assistants
+
+An MCP client, such as a coding agent, can list, read and search the logs of the
+trackers you share with it. The server reads only: it changes no tracker, log or
+setting. It runs from a source checkout, not from the built executable.
+
+1. With Python 3.11 or later, install the requirements:
+   ```
+   python -m pip install -r requirements-mcp.txt
+   ```
+2. Edit each tracker to share and choose its **Access for AI assistants (MCP)**: plain
+   logs only, or encrypted ones too. The default is no access. The server applies a
+   change from its next call on.
+3. Add the server to the client, with absolute paths. Many clients use this form:
+   ```json
+   {
+     "mcpServers": {
+       "protokoll": {
+         "command": "/path/to/python",
+         "args": ["/path/to/protokoll/run.py", "--mcp"]
+       }
+     }
+   }
+   ```
+
+`python scripts/check_mcp_server.py` tests the server with data of its own.
+
+The tools are `list_trackers`, `list_log_files`, `log_overview`, `read_log` and
+`search_logs`. An overview groups similar errors and warnings in one log or across all of
+a tracker's; of a large file it covers the last 10 MB. The tools offer files ending in `.log`, `.txt`, `.out`, `.err`, `.trace` or `.dump`, compressed or
+encrypted ones included, inside the tracker's directories.
+
+**Privacy.** The server opens no network port, but the client passes what it reads to its
+model, which can be a hosted service. With encrypted logs shared, that includes their
+decrypted text. Recognizable credentials are masked, which does not catch every one.
 
 ## Usage
 

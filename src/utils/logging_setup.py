@@ -37,6 +37,26 @@ def _cleanup_old_logs(log_dir: Path, logger: logging.Logger) -> None:
     except Exception as e:
         logger.error(f"Error cleaning up old log files: {e}")
 
+#: The level of this app's loggers, and the module names exempt from it.
+_level = logging.DEBUG
+_exempt = frozenset()
+
+
+def _set_level(logger: logging.Logger) -> None:
+    exempt = logger.name.split(".", 1)[-1] in _exempt
+    logger.setLevel(logging.INFO if exempt else _level)
+
+
+def limit_logging(level: int, except_for=()) -> None:
+    """Raise the level of this app's loggers, those not created yet included, to
+    *level*. The modules in *except_for* log from INFO on."""
+    global _level, _exempt
+    _level, _exempt = level, frozenset(except_for)
+    for name, logger in list(logging.Logger.manager.loggerDict.items()):
+        if name.startswith("protokoll.") and isinstance(logger, logging.Logger):
+            _set_level(logger)
+
+
 def get_logger(module_name: str) -> logging.Logger:
     """
     Get a logger instance for a specific module.
@@ -49,7 +69,7 @@ def get_logger(module_name: str) -> logging.Logger:
     """
     # Create logger with module name
     logger: logging.Logger = logging.getLogger(f"protokoll.{module_name}")
-    logger.setLevel(logging.DEBUG)
+    _set_level(logger)
     logger.propagate = False
 
     # If handlers are already set up, return the logger

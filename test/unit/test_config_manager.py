@@ -12,7 +12,7 @@ import json
 import pytest
 
 import src.utils.app_info_cache as app_info_cache_module
-from src.utils.app_info_cache import AppInfoCache
+from src.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
 from src.internal.log_entries import DEFAULT_MAX_ENTRY_LINES
 from src.utils.config_manager import ConfigManager
 from src.utils.file_handler import FileHandler
@@ -284,3 +284,37 @@ def test_failed_set_many_changes_nothing(config_manager, monkeypatch):
 def test_set_many_refuses_keys_of_the_encrypted_cache(config_manager):
     with pytest.raises(ValueError):
         config_manager.set_many({"last_tracker": "my-app"})
+
+
+# --- read-only mode --------------------------------------------------------
+
+def test_read_only_migrates_and_writes_nothing(config_manager, tmp_path, fake_keyring):
+    config_manager.save_tracker_metadata("current", {"name": "current"})
+    _write_legacy_state(config_manager.config_dir)
+
+    def files():
+        return {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+
+    before, credentials = files(), dict(fake_keyring)
+    manager = ConfigManager(read_only=True)
+    assert manager.list_tracker_names() == ["current"]
+    assert manager.app_info_cache is not config_manager.app_info_cache
+    for change in (
+            lambda: manager.set("theme", "dark"),
+            lambda: manager.set("last_tracker", "current"),
+            lambda: manager.set_many({"theme": "dark"}),
+            manager.save_config,
+            lambda: manager.save_tracker_metadata("new", {}),
+            lambda: manager.remove_tracker("current")):
+        with pytest.raises(ReadOnlyError):
+            change()
+    manager.flush_cache()
+    assert files() == before
+    assert fake_keyring == credentials
+
+
+def test_read_only_without_an_existing_install_creates_nothing(tmp_path):
+    with pytest.raises(CacheUnavailable):
+        ConfigManager(read_only=True)
+    assert not (tmp_path / ".protokoll").exists()
+    assert not (tmp_path / "cache").exists()

@@ -5,8 +5,10 @@ Rewritten from the old test/test_file_handler.py, which was a manual print-based
 script with no assertions that could actually fail a regression.
 """
 
+import bz2
 import gzip
 import os
+import zipfile
 
 import pytest
 
@@ -494,3 +496,37 @@ def test_validate_file_for_viewing_no_longer_rejects_on_size(tmp_path, handler, 
 
     assert is_valid is True
 
+
+# ---------------------------------------------------------------------------
+# Size limit for decompressed content
+# ---------------------------------------------------------------------------
+
+
+def _write_compressed(path, data):
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("app.log", data)
+    else:
+        path.write_bytes((gzip if path.suffix == ".gz" else bz2).compress(data))
+
+
+@pytest.mark.parametrize("name", ["app.log.gz", "app.log.bz2", "app.zip"])
+def test_a_compressed_file_is_limited_by_its_unpacked_size(tmp_path, handler, name):
+    path = tmp_path / name
+    _write_compressed(path, b"x" * 100_000)
+    assert path.stat().st_size < 10_000
+
+    success, content, info = handler.read_file_safe(str(path), max_size=50_000)
+    assert not success and content == ""
+    assert info["error"] == _("Decompressed size exceeds limit ({0})").format(handler.format_size(50_000))
+
+    success, content, _info = handler.read_file_safe(str(path), max_size=100_000)
+    assert success and len(content) == 100_000
+
+
+@pytest.mark.parametrize("name", ["app.log.gz", "app.log.bz2"])
+def test_decompressed_line_endings_are_normalized(tmp_path, handler, name):
+    path = tmp_path / name
+    _write_compressed(path, "größe\r\nzwei\n".encode("utf-8"))
+    _success, content, _info = handler.read_file_safe(str(path))
+    assert content == "größe\nzwei\n"

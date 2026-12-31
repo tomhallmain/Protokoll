@@ -10,6 +10,11 @@ if "--smoke-test" in sys.argv[1:]:
     from src.utils.smoke_test import isolate_environment
     isolate_environment()
 
+if __name__ == "__main__" and "--mcp" in sys.argv[1:]:
+    # Without the GUI: src.main imports PyQt6.
+    from src.mcp_server.launch import main as serve_mcp
+    sys.exit(serve_mcp())
+
 from src.main import main
 
 if __name__ == "__main__":

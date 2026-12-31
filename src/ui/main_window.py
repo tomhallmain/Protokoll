@@ -426,6 +426,7 @@ class MainWindow(QMainWindow):
                     config_manager=self.config_manager
                 )
                 tracker.set_log_encryption(data["log_encryption_service"], data["log_encryption_app_id"])
+                tracker.set_mcp_access(data["mcp_access"])
 
                 tracker.set_log_directories(data["log_directories"])
                 
@@ -1256,6 +1257,7 @@ class MainWindow(QMainWindow):
                 tracker.name = data["name"]
                 tracker.description = data["description"]
                 tracker.set_log_encryption(data["log_encryption_service"], data["log_encryption_app_id"])
+                tracker.set_mcp_access(data["mcp_access"])
 
                 tracker.set_log_directories(data["log_directories"])
                 logger.debug(f"Final directories after update: {tracker.get_log_directories()}")

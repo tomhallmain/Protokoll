@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.0\n"
 "POT-Creation-Date: 2026-11-07 21:10-0500\n"
-"PO-Revision-Date: 2026-12-31 12:54-0500\n"
+"PO-Revision-Date: 2026-12-31 14:13-0500\n"
 "Last-Translator: Translator Name <translator@example.com>\n"
 "Language-Team: fr Team <<EMAIL>>\n"
 "Language: fr\n"
@@ -159,13 +159,13 @@ msgstr "Le journal est vide."
 msgid "None of the logs can be read."
 msgstr "Aucun des journaux ne peut être lu."
 
-#: src/internal/log_directory_finder.py:113 src/internal/tracker.py:75
-#: src/internal/tracker.py:101 src/ui/tracker_dialog.py:264
+#: src/internal/log_directory_finder.py:113 src/internal/tracker.py:87
+#: src/internal/tracker.py:113 src/ui/tracker_dialog.py:283
 msgid "Directory does not exist: {0}"
 msgstr "Le répertoire n'existe pas : {0}"
 
-#: src/internal/log_directory_finder.py:115 src/internal/tracker.py:78
-#: src/internal/tracker.py:103
+#: src/internal/log_directory_finder.py:115 src/internal/tracker.py:90
+#: src/internal/tracker.py:115
 msgid "Path is not a directory: {0}"
 msgstr "Le chemin n'est pas un répertoire : {0}"
 
@@ -193,10 +193,34 @@ msgstr "Répertoire personnalisé supprimé : {0}"
 msgid "Error removing custom directory: {0}"
 msgstr "Erreur lors de la suppression du répertoire personnalisé: {0}"
 
-#: src/internal/log_search.py:57 src/ui/main_window.py:812
-#: src/ui/main_window.py:870
+#: src/internal/log_search.py:57 src/ui/main_window.py:813
+#: src/ui/main_window.py:871
 msgid "Unknown error"
 msgstr "Erreur inconnue"
+
+#: src/mcp_server/launch.py:57
+msgid ""
+"The MCP server runs from a source checkout only, not from the built "
+"application."
+msgstr ""
+"Le serveur MCP s'exécute uniquement depuis une extraction source, pas depuis"
+" l'application compilée."
+
+#: src/mcp_server/launch.py:59
+msgid ""
+"The MCP server needs Python 3.11 or later and the MCP SDK. Install it with: "
+"python -m pip install -r requirements-mcp.txt"
+msgstr ""
+"Le serveur MCP a besoin de Python 3.11 ou ultérieur et du SDK MCP. "
+"Installez-le avec : python -m pip install -r requirements-mcp.txt"
+
+#: src/mcp_server/launch.py:71
+msgid ""
+"Protokoll's settings cannot be read. Start the app once, then try again. "
+"({0})"
+msgstr ""
+"Impossible de lire les paramètres de Protokoll. Démarrez une fois "
+"l'application, puis réessayez. ({0})"
 
 #: src/ui/find_log_dirs_dialog.py:56
 msgid "Find Log Directories for {0}"
@@ -219,7 +243,7 @@ msgid "Add Selected"
 msgstr "Ajouter la sélection"
 
 #: src/ui/find_log_dirs_dialog.py:105 src/ui/llm_settings_dialog.py:166
-#: src/ui/tracker_dialog.py:154
+#: src/ui/tracker_dialog.py:172
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -750,7 +774,7 @@ msgstr "Configurer l'éditeur personnalisé..."
 msgid "Current: {0}"
 msgstr "Actuel : {0}"
 
-#: src/ui/main_window.py:298 src/ui/main_window.py:1376
+#: src/ui/main_window.py:298 src/ui/main_window.py:1378
 msgid "Clear Custom Editor"
 msgstr "Effacer l'éditeur personnalisé"
 
@@ -790,99 +814,99 @@ msgstr "Charger les lignes précédentes"
 msgid "Load the part of the file before what is shown"
 msgstr "Charger la partie du fichier avant ce qui est affiché"
 
-#: src/ui/main_window.py:441 src/ui/main_window.py:1241
-#: src/ui/main_window.py:1273 src/ui/main_window.py:1281
-#: src/ui/main_window.py:1499
+#: src/ui/main_window.py:442 src/ui/main_window.py:1242
+#: src/ui/main_window.py:1275 src/ui/main_window.py:1283
+#: src/ui/main_window.py:1501
 msgid "Error"
 msgstr "Erreur"
 
-#: src/ui/main_window.py:441
+#: src/ui/main_window.py:442
 msgid "Failed to create tracker: {0}"
 msgstr "Échec de la création du tracker : {0}"
 
-#: src/ui/main_window.py:495
+#: src/ui/main_window.py:496
 msgid "Path: {0}"
 msgstr "Chemin : {0}"
 
-#: src/ui/main_window.py:496 src/ui/main_window.py:889
-#: src/ui/main_window.py:978
+#: src/ui/main_window.py:497 src/ui/main_window.py:890
+#: src/ui/main_window.py:979
 msgid "Size: {0}"
 msgstr "Taille : {0}"
 
-#: src/ui/main_window.py:499
+#: src/ui/main_window.py:500
 msgid "Warnings:"
 msgstr "Avertissements:"
 
-#: src/ui/main_window.py:523 src/ui/main_window.py:1185
+#: src/ui/main_window.py:524 src/ui/main_window.py:1186
 msgid "No log files found in the tracked directories."
 msgstr "Aucun fichier journal trouvé dans les répertoires suivis."
 
-#: src/ui/main_window.py:524
+#: src/ui/main_window.py:525
 msgid "Add directories containing log files to this tracker."
 msgstr "Ajouter des répertoires contenant des fichiers journaux à ce tracker."
 
-#: src/ui/main_window.py:540
+#: src/ui/main_window.py:541
 msgid "Last modified"
 msgstr "Dernière modification"
 
-#: src/ui/main_window.py:574 test/ui/test_log_viewing.py:124
+#: src/ui/main_window.py:575 test/ui/test_log_viewing.py:124
 msgid "⚠️  File contains a very long line. Showing first 10KB:"
 msgstr ""
 "⚠️  Le fichier contient une ligne très longue. Affichage des 10 KB "
 "initiaux :"
 
-#: src/ui/main_window.py:582
+#: src/ui/main_window.py:583
 msgid "... (truncated, original length: {0} characters)"
 msgstr "... (tronqué, longueur originale : {0} caractères)"
 
-#: src/ui/main_window.py:651
+#: src/ui/main_window.py:652
 msgid "Loading {0}..."
 msgstr "Chargement {0}..."
 
-#: src/ui/main_window.py:806
+#: src/ui/main_window.py:807
 msgid ""
 "The file has changed since it was shown, so it is shown again from its end."
 msgstr ""
 "Le fichier a changé depuis son affichage, il est donc affiché à nouveau "
 "depuis la fin."
 
-#: src/ui/main_window.py:811
+#: src/ui/main_window.py:812
 msgid "Could not load earlier lines: {0}"
 msgstr "Impossible de charger les lignes précédentes : {0}"
 
-#: src/ui/main_window.py:861
+#: src/ui/main_window.py:862
 msgid "⚠️  Cannot display file: {0}"
 msgstr "⚠️  Impossible d’afficher le fichier : {0}"
 
-#: src/ui/main_window.py:870 src/ui/main_window.py:1216
+#: src/ui/main_window.py:871 src/ui/main_window.py:1217
 msgid "❌ Error reading file: {0}"
 msgstr "❌ Erreur lors de la lecture du fichier: {0}"
 
-#: src/ui/main_window.py:875
+#: src/ui/main_window.py:876
 msgid "Lines shown"
 msgstr "Lignes affichées"
 
-#: src/ui/main_window.py:875 src/ui/main_window.py:959
+#: src/ui/main_window.py:876 src/ui/main_window.py:960
 msgid "Lines"
 msgstr "Lignes"
 
-#: src/ui/main_window.py:883
+#: src/ui/main_window.py:884
 msgid "Updated today"
 msgstr "Mis à jour aujourd'hui"
 
-#: src/ui/main_window.py:891 src/ui/main_window.py:967
+#: src/ui/main_window.py:892 src/ui/main_window.py:968
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: src/ui/main_window.py:899
+#: src/ui/main_window.py:900
 msgid "the decompressed contents"
 msgstr "le contenu décompressé"
 
-#: src/ui/main_window.py:901
+#: src/ui/main_window.py:902
 msgid "the decrypted contents"
 msgstr "le contenu décrypté"
 
-#: src/ui/main_window.py:905
+#: src/ui/main_window.py:906
 msgid ""
 "⏱️  Showing the last {0} of {1}. Earlier lines are not loaded - open the "
 "file in an editor to see them."
@@ -890,236 +914,236 @@ msgstr ""
 "⏱️  Affichage des {0} derniers sur {1}. Les lignes précédentes ne sont pas "
 "chargées – ouvrez le fichier dans un éditeur pour les voir."
 
-#: src/ui/main_window.py:911
+#: src/ui/main_window.py:912
 msgid "Use \"Load earlier lines\" above to see more."
 msgstr "Utilisez «Charger les lignes précédentes» ci‑dessus pour voir plus."
 
-#: src/ui/main_window.py:915
+#: src/ui/main_window.py:916
 msgid "📦 Compressed file detected"
 msgstr "📦 Fichier compressé détecté"
 
-#: src/ui/main_window.py:918 test/ui/test_log_viewing.py:178
+#: src/ui/main_window.py:919 test/ui/test_log_viewing.py:178
 msgid "🔒 Encrypted log, decrypted for viewing"
 msgstr "🔒 Journal chiffré, déchiffré pour la lecture"
 
-#: src/ui/main_window.py:921
+#: src/ui/main_window.py:922
 msgid "⚠️  {0} record(s) could not be decrypted and are not shown"
 msgstr ""
 "⚠️  {0} enregistrement(s) n’ont pas pu être décryptés et ne sont pas "
 "affichés"
 
-#: src/ui/main_window.py:1021
+#: src/ui/main_window.py:1022
 msgid "Invalid regular expression: {0}"
 msgstr "Expression régulière invalide : {0}"
 
-#: src/ui/main_window.py:1065
+#: src/ui/main_window.py:1066
 msgid "regex"
 msgstr "expression régulière"
 
-#: src/ui/main_window.py:1065
+#: src/ui/main_window.py:1066
 msgid "plain text"
 msgstr "texte brut"
 
-#: src/ui/main_window.py:1066
+#: src/ui/main_window.py:1067
 msgid "limit to line start"
 msgstr "Limiter au début de ligne"
 
-#: src/ui/main_window.py:1066
+#: src/ui/main_window.py:1067
 msgid "full line"
 msgstr "ligne complète"
 
-#: src/ui/main_window.py:1072 test/ui/test_search.py:216
+#: src/ui/main_window.py:1073 test/ui/test_search.py:216
 #: test/ui/test_search.py:416
 msgid "File: {0} Found {1} matches"
 msgstr "Fichier : {0} {1} correspondances trouvées"
 
-#: src/ui/main_window.py:1083
+#: src/ui/main_window.py:1084
 msgid "Skipped {0} file(s):"
 msgstr "Ignoré(s) {0} fichier(s):"
 
-#: src/ui/main_window.py:1097
+#: src/ui/main_window.py:1098
 msgid "Found {0} matches in {1} file(s) (searched {2} file(s))"
 msgstr ""
 "Trouvé {0} correspondances dans {1} fichier(s) (recherché {2} fichier(s))"
 
-#: src/ui/main_window.py:1106
+#: src/ui/main_window.py:1107
 msgid "{0} ({1} match(es))"
 msgstr "{0} ({1} correspondance(s))"
 
-#: src/ui/main_window.py:1151
+#: src/ui/main_window.py:1152
 msgid "Searching..."
 msgstr "Recherche..."
 
-#: src/ui/main_window.py:1177
+#: src/ui/main_window.py:1178
 msgid "❌ Search failed: {0}"
 msgstr "❌ Recherche échouée : {0}"
 
-#: src/ui/main_window.py:1199
+#: src/ui/main_window.py:1200
 msgid "No matches found for '{0}' across {1} file(s) ({2}, {3})"
 msgstr ""
 "Aucune correspondance trouvée pour '{0}' dans {1} fichier(s) ({2}, {3})"
 
-#: src/ui/main_window.py:1211
+#: src/ui/main_window.py:1212
 msgid "⚠️  Cannot search file: {0}"
 msgstr "⚠️  Impossible de rechercher le fichier : {0}"
 
-#: src/ui/main_window.py:1229
+#: src/ui/main_window.py:1230
 msgid "No matches found for '{0}' ({1}, {2})"
 msgstr "Aucun résultat trouvé pour '{0}' ({1}, {2})"
 
-#: src/ui/main_window.py:1241
+#: src/ui/main_window.py:1242
 msgid "Failed to load tracker: {0}"
 msgstr "Échec du chargement du tracker : {0}"
 
-#: src/ui/main_window.py:1273
+#: src/ui/main_window.py:1275
 msgid "Failed to update tracker: {0}"
 msgstr "Échec de la mise à jour du tracker: {0}"
 
-#: src/ui/main_window.py:1281
+#: src/ui/main_window.py:1283
 msgid "Failed to delete tracker: {0}"
 msgstr "Échec de la suppression du tracker : {0}"
 
-#: src/ui/main_window.py:1293
+#: src/ui/main_window.py:1295
 msgid "Deleted tracker \"{0}\""
 msgstr "Tracker « {0} » supprimé"
 
-#: src/ui/main_window.py:1306 src/ui/main_window.py:1319
-#: src/ui/main_window.py:1329
+#: src/ui/main_window.py:1308 src/ui/main_window.py:1321
+#: src/ui/main_window.py:1331
 msgid "No File Selected"
 msgstr "Aucun fichier sélectionné"
 
-#: src/ui/main_window.py:1306 src/ui/main_window.py:1319
+#: src/ui/main_window.py:1308 src/ui/main_window.py:1321
 msgid "Please select a log file to open in the editor."
 msgstr "Veuillez sélectionner un fichier journal à ouvrir dans l’éditeur."
 
-#: src/ui/main_window.py:1313 src/ui/main_window.py:1323
+#: src/ui/main_window.py:1315 src/ui/main_window.py:1325
 msgid "Opening in editor"
 msgstr "Ouverture dans l'éditeur"
 
-#: src/ui/main_window.py:1329
+#: src/ui/main_window.py:1331
 msgid "Please select a log file to copy its path."
 msgstr "Veuillez sélectionner un fichier journal pour copier son chemin."
 
-#: src/ui/main_window.py:1334
+#: src/ui/main_window.py:1336
 msgid "Path copied to clipboard"
 msgstr "Chemin copié dans le presse‑papier"
 
-#: src/ui/main_window.py:1342
+#: src/ui/main_window.py:1344
 msgid "Configure Custom Editor"
 msgstr "Configurer l'éditeur personnalisé"
 
-#: src/ui/main_window.py:1343
+#: src/ui/main_window.py:1345
 msgid ""
 "Enter custom editor command (use {filepath} as placeholder for file path):"
 msgstr ""
 "Entrez la commande personnalisée de l'éditeur (utilisez {filepath} comme "
 "espace réservé pour le chemin du fichier) :"
 
-#: src/ui/main_window.py:1344
+#: src/ui/main_window.py:1346
 msgid "Examples:"
 msgstr "Exemples:"
 
-#: src/ui/main_window.py:1354
+#: src/ui/main_window.py:1356
 msgid "Invalid Command"
 msgstr "Commande invalide"
 
-#: src/ui/main_window.py:1355
+#: src/ui/main_window.py:1357
 msgid ""
 "The command must contain {filepath} as a placeholder for the file path."
 msgstr ""
 "La commande doit contenir {filepath} comme espace réservé pour le chemin du "
 "fichier."
 
-#: src/ui/main_window.py:1360
+#: src/ui/main_window.py:1362
 msgid "Executable Not Found"
 msgstr "Exécutable introuvable"
 
-#: src/ui/main_window.py:1361
+#: src/ui/main_window.py:1363
 msgid "The executable '{0}' was not found in your system PATH."
 msgstr "L'exécutable '{0}' est introuvable dans le PATH du système."
 
-#: src/ui/main_window.py:1362
+#: src/ui/main_window.py:1364
 msgid "Do you want to save this command anyway?"
 msgstr "Voulez‑vous enregistrer cette commande tout de même ?"
 
-#: src/ui/main_window.py:1368
+#: src/ui/main_window.py:1370
 msgid "Custom editor saved"
 msgstr "Éditeur personnalisé enregistré"
 
-#: src/ui/main_window.py:1372 src/ui/main_window.py:1383
+#: src/ui/main_window.py:1374 src/ui/main_window.py:1385
 msgid "Custom editor cleared"
 msgstr "Éditeur personnalisé réinitialisé"
 
-#: src/ui/main_window.py:1377
+#: src/ui/main_window.py:1379
 msgid "Are you sure you want to clear the custom editor command?"
 msgstr ""
 "Êtes‑vous sûr de vouloir effacer la commande d’éditeur personnalisée ?"
 
-#: src/ui/main_window.py:1378
+#: src/ui/main_window.py:1380
 msgid "This will revert to using the system default editor."
 msgstr "Cela reviendra à utiliser l'éditeur par défaut du système."
 
-#: src/ui/main_window.py:1390 test/ui/test_log_chat_window.py:305
+#: src/ui/main_window.py:1392 test/ui/test_log_chat_window.py:305
 msgid "Select a log file first."
 msgstr "Veuillez d'abord sélectionner un fichier journal."
 
-#: src/ui/main_window.py:1391
+#: src/ui/main_window.py:1393
 msgid "Ask a language model about the selected log file"
 msgstr ""
 "Interroger un modèle de langage au sujet du fichier journal sélectionné"
 
-#: src/ui/main_window.py:1393
+#: src/ui/main_window.py:1395
 msgid "Select a tracker with log files first."
 msgstr "Veuillez d'abord sélectionner un tracker avec des fichiers journaux."
 
-#: src/ui/main_window.py:1394
+#: src/ui/main_window.py:1396
 msgid "Ask a language model about all log files of this tracker together"
 msgstr ""
 "Demander à un Modèle d'analyser ensemble tous les fichiers journaux de ce "
 "tracker"
 
-#: src/ui/main_window.py:1396
+#: src/ui/main_window.py:1398
 msgid "Select text in the log viewer first."
 msgstr ""
 "Veuillez d'abord sélectionner du texte dans le visualiseur de journal."
 
-#: src/ui/main_window.py:1397
+#: src/ui/main_window.py:1399
 msgid "Ask a language model about the text selected in the log viewer"
 msgstr ""
 "Poser une question à un modèle de language sur le texte sélectionné dans la "
 "visionneuse de journal"
 
-#: src/ui/main_window.py:1399
+#: src/ui/main_window.py:1401
 msgid "Search for something first."
 msgstr "Recherchez d'abord quelque chose."
 
-#: src/ui/main_window.py:1400
+#: src/ui/main_window.py:1402
 msgid "Ask a language model about the entries the search found"
 msgstr "Demander à un modèle de langage les entrées trouvées par la recherche"
 
-#: src/ui/main_window.py:1403 test/ui/test_log_chat_window.py:300
+#: src/ui/main_window.py:1405 test/ui/test_log_chat_window.py:300
 msgid "Enable the LLM features in the LLM settings first."
 msgstr ""
 "Veuillez d'abord activer les fonctionnalités du GML dans les Paramètres du "
 "GML."
 
-#: src/ui/main_window.py:1444
+#: src/ui/main_window.py:1446
 msgid "All logs of {0}"
 msgstr "Tous les journaux de {0}"
 
-#: src/ui/main_window.py:1461
+#: src/ui/main_window.py:1463
 msgid "Selection from {0}"
 msgstr "Sélection de {0}"
 
-#: src/ui/main_window.py:1461
+#: src/ui/main_window.py:1463
 msgid "Selection"
 msgstr "Sélection"
 
-#: src/ui/main_window.py:1469
+#: src/ui/main_window.py:1471
 msgid "Search results for \"{0}\""
 msgstr "Résultats de recherche pour « {0} »"
 
-#: src/ui/main_window.py:1475
+#: src/ui/main_window.py:1477
 msgid "LLM settings saved"
 msgstr "Paramètres GML enregistrés"
 
@@ -1185,27 +1209,53 @@ msgstr "ID de l'application:"
 msgid "Detected from the log file name"
 msgstr "Détecté à partir du nom du fichier journal"
 
-#: src/ui/tracker_dialog.py:149
+#: src/ui/tracker_dialog.py:140
+msgid "Access for AI assistants (MCP)"
+msgstr "Accès pour les assistants IA (MCP)"
+
+#: src/ui/tracker_dialog.py:145
+msgid ""
+"Lets programs that use Protokoll's MCP server read this tracker's logs. They"
+" pass the contents to the language model they use, which can be a provider "
+"on the internet."
+msgstr ""
+"Permet aux programmes qui utilisent le serveur MCP de Protokoll de lire les "
+"journaux de ce tracker. Ils transmettent le contenu au modèle de langage "
+"qu'ils utilisent, qui peut être un fournisseur sur internet."
+
+#: src/ui/tracker_dialog.py:152
+msgid "No access"
+msgstr "Aucun accès"
+
+#: src/ui/tracker_dialog.py:153
+msgid "Unencrypted logs"
+msgstr "Journaux non chiffrés"
+
+#: src/ui/tracker_dialog.py:154
+msgid "All logs, encrypted ones decrypted"
+msgstr "Tous les journaux, les chiffrés déchiffrés"
+
+#: src/ui/tracker_dialog.py:167
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: src/ui/tracker_dialog.py:149
+#: src/ui/tracker_dialog.py:167
 msgid "Create Tracker"
 msgstr "Créer un tracker"
 
-#: src/ui/tracker_dialog.py:161 src/ui/tracker_dialog.py:223
+#: src/ui/tracker_dialog.py:179 src/ui/tracker_dialog.py:241
 msgid "Delete Tracker"
 msgstr "Supprimer le tracker"
 
-#: src/ui/tracker_dialog.py:195
+#: src/ui/tracker_dialog.py:213
 msgid "Select Log Directory"
 msgstr "Sélectionner le répertoire des journaux"
 
-#: src/ui/tracker_dialog.py:224 test/ui/test_tracker_dialog.py:300
+#: src/ui/tracker_dialog.py:242 test/ui/test_tracker_dialog.py:301
 msgid "Delete the tracker \"{0}\"?"
 msgstr "Supprimer le traceur « {0} » ?"
 
-#: src/ui/tracker_dialog.py:225 test/ui/test_tracker_dialog.py:301
+#: src/ui/tracker_dialog.py:243 test/ui/test_tracker_dialog.py:302
 msgid ""
 "This removes the tracker and the directories it watches from Protokoll. The "
 "log files themselves are left where they are."
@@ -1213,11 +1263,11 @@ msgstr ""
 "Cela supprime le tracker ainsi que les répertoires qu’il surveille de "
 "Protokoll. Les fichiers journaux restent à leur emplacement."
 
-#: src/ui/tracker_dialog.py:252 src/ui/tracker_dialog.py:263
+#: src/ui/tracker_dialog.py:271 src/ui/tracker_dialog.py:282
 msgid "Validation Error"
 msgstr "Erreur de validation"
 
-#: src/ui/tracker_dialog.py:253
+#: src/ui/tracker_dialog.py:272
 msgid "Please enter a tracker name."
 msgstr "Veuillez saisir le nom du traceur."
 
@@ -1239,7 +1289,7 @@ msgstr "Échec de la détection binaire"
 
 #: src/utils/file_handler.py:171 src/utils/file_handler.py:242
 #: src/utils/file_handler.py:291 src/utils/file_handler.py:359
-#: src/utils/file_handler.py:658 test/unit/test_log_search.py:50
+#: src/utils/file_handler.py:660 test/unit/test_log_search.py:50
 msgid "File may contain corrupted data or non-text content"
 msgstr ""
 "Le fichier peut contenir des données corrompues ou du contenu non texte"
@@ -1264,12 +1314,12 @@ msgid "Encoding error: {0}"
 msgstr "Erreur d'encodage : {0}"
 
 #: src/utils/file_handler.py:361 src/utils/file_handler.py:365
-#: test/unit/test_file_handler.py:314
+#: test/unit/test_file_handler.py:316
 msgid "Only a plain text file can be read from part way through."
 msgstr ""
 "Seul un fichier texte brut peut être lu à partir d’un point intermédiaire."
 
-#: src/utils/file_handler.py:429 test/unit/test_file_handler.py:476
+#: src/utils/file_handler.py:429 test/unit/test_file_handler.py:478
 msgid "This file does not contain any readable encrypted log records."
 msgstr ""
 "Ce fichier ne contient aucun enregistrement de journal chiffré lisible."
@@ -1283,7 +1333,7 @@ msgstr ""
 "chiffrés » dans les paramètres de ce traceur avec ceux utilisés par "
 "l'application qui écrit ce journal."
 
-#: src/utils/file_handler.py:459 test/unit/test_file_handler.py:425
+#: src/utils/file_handler.py:459 test/unit/test_file_handler.py:427
 msgid ""
 "This log is encrypted, and there is no service name and app ID to look up "
 "its key with."
@@ -1295,27 +1345,31 @@ msgstr ""
 msgid "This log is encrypted, and no key found for it opens it (tried: {0})."
 msgstr "Ce journal est chiffré et aucune clé n’a pu l’ouvrir (essayé : {0})."
 
-#: src/utils/file_handler.py:514 src/utils/file_handler.py:543
+#: src/utils/file_handler.py:514 src/utils/file_handler.py:554
 msgid "Empty zip archive"
 msgstr "Archive zip vide"
 
-#: src/utils/file_handler.py:521 src/utils/file_handler.py:557
+#: src/utils/file_handler.py:521 src/utils/file_handler.py:559
 msgid "No log files in zip"
 msgstr "Aucun fichier journal dans le ZIP"
 
-#: src/utils/file_handler.py:523 src/utils/file_handler.py:559
+#: src/utils/file_handler.py:523 src/utils/file_handler.py:561
 msgid "Unsupported compression: {0}"
 msgstr "Compression non prise en charge: {0}"
 
-#: src/utils/file_handler.py:652
+#: src/utils/file_handler.py:541 test/unit/test_file_handler.py:521
+msgid "Decompressed size exceeds limit ({0})"
+msgstr "La taille décompressée dépasse la limite ({0})"
+
+#: src/utils/file_handler.py:654
 msgid "Path is not a file"
 msgstr "Le chemin n'est pas un fichier"
 
-#: src/utils/file_handler.py:655
+#: src/utils/file_handler.py:657
 msgid "File is not readable"
 msgstr "Le fichier n'est pas lisible"
 
-#: src/utils/file_handler.py:660
+#: src/utils/file_handler.py:662
 msgid "File is valid for viewing"
 msgstr "Le fichier est valide pour la visualisation"
 
@@ -1368,7 +1422,7 @@ msgstr "Erreur inattendue lors de l'ouverture du fichier : {0}"
 msgid "Reload the shown log file automatically when it changes"
 msgstr "Recharger automatiquement le fichier journal affiché lorsqu’il change"
 
-#: src/ui/main_window.py:723
+#: src/ui/main_window.py:724
 msgid ""
 "Auto-refresh is paused for {0}: at {1} it is too large to read in full on "
 "every change. Use Refresh to reload it."
@@ -1377,7 +1431,7 @@ msgstr ""
 "volumineux pour être lu complètement à chaque modification. Utilisez "
 "Rafraîchir pour le recharger."
 
-#: src/ui/main_window.py:1495 test/ui/test_main_window_source_drift.py:25
+#: src/ui/main_window.py:1497 test/ui/test_main_window_source_drift.py:25
 msgid "This build differs from its source checkout. Details are in the log."
 msgstr ""
 "Cette build diffère de son extraction source. Les détails se trouvent dans "

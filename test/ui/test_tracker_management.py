@@ -28,7 +28,8 @@ def _fake_tracker_dialog_class(return_data, accepted=True):
 
         def get_tracker_data(self):
             # The real dialog always has these fields, left blank unless filled in.
-            return {"log_encryption_service": "", "log_encryption_app_id": "", **return_data}
+            return {"log_encryption_service": "", "log_encryption_app_id": "",
+                    "mcp_access": "none", **return_data}
 
     return FakeTrackerDialog
 
@@ -293,3 +294,35 @@ def test_edit_tracker_can_clear_the_log_encryption_identity(qtbot, window, tmp_p
     loaded = Tracker.load("my-app", window.config_manager)
     assert loaded.log_encryption_service == ""
     assert loaded.log_encryption_app_id == ""
+
+
+def test_renaming_a_tracker_keeps_its_mcp_access(qtbot, window, tmp_path, monkeypatch):
+    """Through the real dialog, which only has its name field changed."""
+    log_dir = tmp_path / "logs"
+    log_dir.mkdir()
+    tracker = Tracker("my-app", config_manager=window.config_manager)
+    tracker.set_mcp_access("plain")
+    tracker.set_log_directories([str(log_dir)])
+    window.load_trackers()
+    item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
+
+    def rename(dialog):
+        dialog.name_input.setText("renamed")
+        return 1
+
+    monkeypatch.setattr("src.ui.main_window.TrackerDialog.exec", rename)
+    window.edit_tracker(item)
+
+    assert Tracker.load("my-app", window.config_manager) is None
+    assert Tracker.load("renamed", window.config_manager).mcp_access == "plain"
+
+
+def test_create_tracker_saves_the_mcp_access(qtbot, window, tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "src.ui.main_window.TrackerDialog",
+        _fake_tracker_dialog_class({
+            "name": "my-app", "description": "", "log_directories": [str(tmp_path)], "mcp_access": "all",
+        }),
+    )
+    window.create_tracker()
+    assert Tracker.load("my-app", window.config_manager).mcp_access == "all"

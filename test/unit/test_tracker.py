@@ -309,3 +309,32 @@ def test_key_candidates_use_a_service_set_on_the_tracker(config_manager):
 ])
 def test_app_identifier_from_log_name(file_name, expected):
     assert app_identifier_from_log_name(file_name) == expected
+
+
+# ---------------------------------------------------------------------------
+# Access for the MCP server
+# ---------------------------------------------------------------------------
+
+
+def test_mcp_access_is_off_until_set_and_survives_a_save(config_manager):
+    tracker = Tracker("my-app", config_manager=config_manager)
+    assert tracker.mcp_access == "none"
+    tracker.set_mcp_access("plain")
+    tracker.save_metadata()
+    assert Tracker.load("my-app", config_manager).mcp_access == "plain"
+
+
+@pytest.mark.parametrize("stored", [{}, {"mcp_access": "everything"}, {"mcp_access": None}, {"mcp_access": True}])
+def test_a_missing_or_unknown_mcp_access_means_none(config_manager, stored):
+    config_manager.save_tracker_metadata("old", {
+        "name": "old", "description": "", "created_at": "2026-01-01T00:00:00",
+        "log_directories": [], **stored,
+    })
+    assert Tracker.load("old", config_manager).mcp_access == "none"
+
+
+def test_an_unknown_mcp_access_cannot_be_set(config_manager):
+    tracker = Tracker("my-app", config_manager=config_manager)
+    with pytest.raises(ValueError):
+        tracker.set_mcp_access("everything")
+    assert tracker.mcp_access == "none"

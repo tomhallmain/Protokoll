@@ -7,11 +7,14 @@ key store and a fake keyring - see test/conftest.py.
 """
 
 import json
+from pathlib import Path
 
 import pytest
 
 import src.utils.app_info_cache as app_info_cache_module
-from src.utils.app_info_cache import AppInfoCache
+from src.utils import encryptor
+from src.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
+from src.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 
@@ -196,3 +199,92 @@ def test_export_as_json_writes_the_values_in_the_clear(cache_dir, tmp_path):
 
     assert json.loads(open(exported, encoding="utf-8").read())[
         AppInfoCache.INFO_KEY]["last_tracker"] == "my-app"
+
+
+# --- read-only mode --------------------------------------------------------
+
+@pytest.fixture
+def stored_cache(cache_dir):
+    """A cache with one tracker and a backup, and no key material left in memory."""
+    cache = AppInfoCache(str(cache_dir))
+    cache.set_tracker("my-app", {"name": "my-app"})
+    cache.store()
+    AppInfoCache(str(cache_dir))  # takes the backup
+    encryptor.clear_key_store_cache()
+    encryptor.ENCRYPTOR_CLASSES.clear()
+    return cache
+
+
+def _files_below(directory):
+    return {path: (path.read_bytes(), path.stat().st_mtime_ns)
+            for path in directory.rglob("*") if path.is_file()}
+
+
+def test_read_only_reads_without_changing_anything(cache_dir, stored_cache, tmp_path, fake_keyring):
+    files, credentials = _files_below(tmp_path), dict(fake_keyring)
+    for _attempt in range(AppInfoCache.NUM_BACKUPS + 1):
+        cache = AppInfoCache(str(cache_dir), read_only=True)
+        cache.load()
+        assert cache.tracker_names() == ["my-app"]
+    assert _files_below(tmp_path) == files
+    assert fake_keyring == credentials
+
+
+def test_read_only_refuses_every_change(cache_dir, stored_cache, tmp_path):
+    cache = AppInfoCache(str(cache_dir), read_only=True)
+    for change in (
+            cache.store,
+            lambda: cache.set("key", 1),
+            lambda: cache.remove("key"),
+            lambda: cache.set_tracker("other", {}),
+            lambda: cache.remove_tracker("my-app"),
+            lambda: cache.export_as_json(str(tmp_path / "export.json"))):
+        with pytest.raises(ReadOnlyError):
+            change()
+    assert cache.tracker_names() == ["my-app"]
+    assert not (tmp_path / "export.json").exists()
+
+
+def test_read_only_creates_no_passphrase(cache_dir, stored_cache, tmp_path, fake_keyring):
+    fake_keyring.clear()
+    files = _files_below(tmp_path)
+    with pytest.raises(CacheUnavailable):
+        AppInfoCache(str(cache_dir), read_only=True)
+    assert fake_keyring == {}
+    assert _files_below(tmp_path) == files
+
+
+def test_read_only_creates_no_key_store(cache_dir, stored_cache):
+    path = Path(encryptor.key_store_path(AppInfo.SERVICE_NAME, AppInfo.APP_IDENTIFIER))
+    path.unlink()
+    with pytest.raises(CacheUnavailable):
+        AppInfoCache(str(cache_dir), read_only=True)
+    assert not path.exists()
+
+
+def test_read_only_without_a_cache_creates_no_directory(tmp_path):
+    directory = tmp_path / "missing"
+    with pytest.raises(CacheUnavailable):
+        AppInfoCache(str(directory), read_only=True)
+    assert not directory.exists()
+
+
+def test_read_only_picks_up_changes_and_never_falls_back_to_old_ones(cache_dir, stored_cache):
+    cache = AppInfoCache(str(cache_dir), read_only=True)
+    stored_cache.remove_tracker("my-app")
+    stored_cache.set_tracker("other", {"name": "other"})
+    stored_cache.store()
+    cache.load()
+    assert cache.tracker_names() == ["other"]
+
+    _cache_file(cache_dir).write_bytes(b"damaged")
+    with pytest.raises(CacheUnavailable):
+        cache.load()
+    assert cache.tracker_names() == []
+
+
+def test_read_only_reads_a_plaintext_fallback_and_leaves_it(cache_dir, stored_cache):
+    _json_file(cache_dir).write_text(
+        json.dumps({"info": {}, "trackers": {"newer": {"name": "newer"}}}), encoding="utf-8")
+    assert AppInfoCache(str(cache_dir), read_only=True).tracker_names() == ["newer"]
+    assert _json_file(cache_dir).exists()

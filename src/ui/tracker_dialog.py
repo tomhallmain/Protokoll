@@ -1,6 +1,6 @@
 import os
 
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel,
+from PyQt6.QtWidgets import (QComboBox, QDialog, QVBoxLayout, QHBoxLayout, QLabel,
                             QPushButton, QLineEdit, QTextEdit, QListWidget,
                             QListWidgetItem, QFileDialog, QMessageBox)
 from PyQt6.QtCore import Qt
@@ -9,7 +9,7 @@ from ..utils.globals import AppInfo
 from ..utils.theme_manager import ThemeManager
 from ..utils.logging_setup import get_logger
 from ..utils.translations import _
-from ..internal.tracker import Tracker
+from ..internal.tracker import MCP_ACCESS_ALL, MCP_ACCESS_NONE, MCP_ACCESS_PLAIN, Tracker
 from .find_log_dirs_dialog import FindLogDirsDialog
 
 logger = get_logger('ui.tracker_dialog')
@@ -137,7 +137,25 @@ class TrackerDialog(QDialog):
         app_id_layout.addWidget(self.encryption_app_id_input)
         form_layout.addLayout(app_id_layout)
 
+        mcp_label = QLabel(_("Access for AI assistants (MCP)"))
+        mcp_label.setObjectName("sectionHeader")
+        form_layout.addWidget(mcp_label)
+
+        mcp_help = QLabel(_(
+            "Lets programs that use Protokoll's MCP server read this tracker's logs. They "
+            "pass the contents to the language model they use, which can be a provider "
+            "on the internet."))
+        mcp_help.setWordWrap(True)
+        form_layout.addWidget(mcp_help)
+
+        self.mcp_access_combo = QComboBox()
+        self.mcp_access_combo.addItem(_("No access"), MCP_ACCESS_NONE)
+        self.mcp_access_combo.addItem(_("Unencrypted logs"), MCP_ACCESS_PLAIN)
+        self.mcp_access_combo.addItem(_("All logs, encrypted ones decrypted"), MCP_ACCESS_ALL)
+        form_layout.addWidget(self.mcp_access_combo)
+
         if self.is_edit_mode:
+            self.mcp_access_combo.setCurrentIndex(self.mcp_access_combo.findData(tracker.mcp_access))
             self.encryption_service_input.setText(tracker.log_encryption_service)
             self.encryption_app_id_input.setText(tracker.log_encryption_app_id)
 
@@ -242,6 +260,7 @@ class TrackerDialog(QDialog):
             'log_directories': [self.dirs_list.item(i).text() for i in range(self.dirs_list.count())],
             'log_encryption_service': self.encryption_service_input.text().strip(),
             'log_encryption_app_id': self.encryption_app_id_input.text().strip(),
+            'mcp_access': self.mcp_access_combo.currentData(),
         }
     
     def accept(self):
