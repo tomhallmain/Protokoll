@@ -10,8 +10,8 @@ import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QMessageBox
 
-from src.internal.tracker import Tracker
-from src.ui.tracker_dialog import DELETE_REQUESTED
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.ui.tracker_dialog import DELETE_REQUESTED
 
 pytestmark = pytest.mark.ui
 
@@ -38,7 +38,7 @@ def test_create_tracker_saves_and_selects_new_tracker(qtbot, window, tmp_path, m
     log_dir = tmp_path / "logs"
     log_dir.mkdir()
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app",
             "description": "a description",
@@ -61,7 +61,7 @@ def test_create_tracker_saves_and_selects_new_tracker(qtbot, window, tmp_path, m
 
 def test_create_tracker_does_nothing_when_dialog_cancelled(qtbot, window, monkeypatch):
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({"name": "x", "description": "", "log_directories": []}, accepted=False),
     )
 
@@ -77,7 +77,7 @@ def test_create_tracker_shows_error_for_invalid_directory(qtbot, window, monkeyp
         staticmethod(lambda *a, **k: errors.append(a) or QMessageBox.StandardButton.Ok)
     )
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app",
             "description": "",
@@ -103,7 +103,7 @@ def test_edit_tracker_updates_description_and_directories(qtbot, window, tmp_pat
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
 
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app",
             "description": "new description",
@@ -195,7 +195,7 @@ def _tracker_with_a_log_file(window, tmp_path, name="my-app"):
 def test_edit_tracker_deletes_when_the_dialog_asks_for_it(qtbot, window, tmp_path, monkeypatch):
     log_file = _tracker_with_a_log_file(window, tmp_path)
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
-    monkeypatch.setattr("src.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
+    monkeypatch.setattr("src.Protokoll.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
 
     window.edit_tracker(item)
 
@@ -210,7 +210,7 @@ def test_deleting_the_selected_tracker_clears_what_it_was_showing(qtbot, window,
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
     window.tracker_list.setCurrentItem(item)
     assert window.current_tracker is not None
-    monkeypatch.setattr("src.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
+    monkeypatch.setattr("src.Protokoll.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
 
     window.edit_tracker(item)
 
@@ -226,7 +226,7 @@ def test_deleting_a_tracker_forgets_where_it_was_left(qtbot, window, tmp_path, m
     window.config_manager.set("last_tracker", "my-app")
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
     window.tracker_list.setCurrentItem(item)
-    monkeypatch.setattr("src.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
+    monkeypatch.setattr("src.Protokoll.ui.main_window.TrackerDialog", _deleting_tracker_dialog_class())
 
     window.edit_tracker(item)
 
@@ -241,7 +241,7 @@ def test_editing_a_tracker_without_a_delete_leaves_it_alone(qtbot, window, tmp_p
     _tracker_with_a_log_file(window, tmp_path)
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({}, accepted=False),
     )
 
@@ -255,7 +255,7 @@ def test_create_tracker_saves_the_log_encryption_identity(qtbot, window, tmp_pat
     log_dir = tmp_path / "logs"
     log_dir.mkdir()
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app",
             "description": "",
@@ -281,7 +281,7 @@ def test_edit_tracker_can_clear_the_log_encryption_identity(qtbot, window, tmp_p
     window.load_trackers()
     item = window.tracker_list.findItems("my-app", Qt.MatchFlag.MatchExactly)[0]
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app",
             "description": "",
@@ -310,7 +310,7 @@ def test_renaming_a_tracker_keeps_its_mcp_access(qtbot, window, tmp_path, monkey
         dialog.name_input.setText("renamed")
         return 1
 
-    monkeypatch.setattr("src.ui.main_window.TrackerDialog.exec", rename)
+    monkeypatch.setattr("src.Protokoll.ui.main_window.TrackerDialog.exec", rename)
     window.edit_tracker(item)
 
     assert Tracker.load("my-app", window.config_manager) is None
@@ -319,7 +319,7 @@ def test_renaming_a_tracker_keeps_its_mcp_access(qtbot, window, tmp_path, monkey
 
 def test_create_tracker_saves_the_mcp_access(qtbot, window, tmp_path, monkeypatch):
     monkeypatch.setattr(
-        "src.ui.main_window.TrackerDialog",
+        "src.Protokoll.ui.main_window.TrackerDialog",
         _fake_tracker_dialog_class({
             "name": "my-app", "description": "", "log_directories": [str(tmp_path)], "mcp_access": "all",
         }),

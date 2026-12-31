@@ -2,7 +2,7 @@
 Root conftest for the Protokoll test suite.
 
 IMPORTANT: the env vars below are set at module load time, before any `src` module
-is imported. get_logger() (src/utils/logging_setup.py) attaches a real
+is imported. get_logger() (src/Protokoll/utils/logging_setup.py) attaches a real
 logging.FileHandler to the real per-OS log directory the first time each named
 logger is created, then caches it for the process lifetime - and ten `src` modules
 create their logger as an import-time side effect, so a per-test fixture would
@@ -64,16 +64,16 @@ atexit.register(shutil.rmtree, _bootstrap_home, True)
 import pytest
 
 try:
-    import src.utils.encryptor as encryptor_module
-    from src.utils.app_info_cache import AppInfoCache
+    import src.Protokoll.utils.encryptor as encryptor_module
+    from src.Protokoll.utils.app_info_cache import AppInfoCache
 except ImportError:  # no keyring/cryptography here, so nothing can reach a real store
     encryptor_module = None
     AppInfoCache = None
 
 try:
     from extensions.llm.usage import reset_usage
-    from src.utils.llm_config import clear_llm_client
-    from src.utils.llm_secrets import forget_cached_api_key
+    from src.Protokoll.utils.llm_config import clear_llm_client
+    from src.Protokoll.utils.llm_secrets import forget_cached_api_key
 except ImportError:
     reset_usage = clear_llm_client = forget_cached_api_key = None
 
@@ -168,7 +168,7 @@ def write_encrypted_log(fake_keyring):
     """
     if encryptor_module is None:
         pytest.skip("cryptography/keyring not installed")
-    from src.utils.globals import AppInfo
+    from src.Protokoll.utils.globals import AppInfo
 
     def write(path, lines, service_name=AppInfo.LOG_ENCRYPTION_SERVICE, app_identifier="app"):
         fake_keyring.setdefault(

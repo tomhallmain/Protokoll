@@ -10,10 +10,10 @@ dialog and block a headless test run waiting for a user who isn't there.
 import pytest
 from PyQt6.QtWidgets import QDialog, QFileDialog, QMessageBox, QPushButton
 
-from src.internal.tracker import Tracker
-from src.ui.tracker_dialog import DELETE_REQUESTED, TrackerDialog
-from src.utils.globals import AppInfo
-from src.utils.translations import _
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.ui.tracker_dialog import DELETE_REQUESTED, TrackerDialog
+from src.Protokoll.utils.globals import AppInfo
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 
@@ -166,7 +166,7 @@ def test_find_directories_adds_selected_dirs_from_finder(qtbot, tmp_path, monkey
         def get_selected_directories(self):
             return [str(tmp_path)]
 
-    monkeypatch.setattr("src.ui.tracker_dialog.FindLogDirsDialog", FakeFindDialog)
+    monkeypatch.setattr("src.Protokoll.ui.tracker_dialog.FindLogDirsDialog", FakeFindDialog)
 
     dialog.find_directories()
 
@@ -189,7 +189,7 @@ def test_find_directories_does_nothing_when_finder_cancelled(qtbot, monkeypatch)
         def get_selected_directories(self):
             return []
 
-    monkeypatch.setattr("src.ui.tracker_dialog.FindLogDirsDialog", FakeFindDialog)
+    monkeypatch.setattr("src.Protokoll.ui.tracker_dialog.FindLogDirsDialog", FakeFindDialog)
 
     dialog.find_directories()
 

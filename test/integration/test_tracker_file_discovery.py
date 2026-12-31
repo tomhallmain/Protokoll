@@ -8,9 +8,9 @@ import os
 
 import pytest
 
-from src.internal.tracker import Tracker
-from src.utils.config_manager import ConfigManager
-from src.utils.file_handler import FileHandler
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.file_handler import FileHandler
 
 pytestmark = pytest.mark.integration
 

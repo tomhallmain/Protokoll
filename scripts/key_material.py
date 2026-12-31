@@ -9,7 +9,7 @@ anything that contains a key.
 ``backup`` writes a full copy, passphrase included, for the cases automatic
 backup cannot cover: seeding a new machine, or capturing state before a
 change. Routine backups happen whenever the key store is written -- see
-AUTO_BACKUP_KEY_STORE in src/utils/encryptor.py.
+AUTO_BACKUP_KEY_STORE in src/Protokoll/utils/encryptor.py.
 
 ``reset`` discards key material whose private key does not open, so the next
 start of the app can generate new keys. It leaves the plaintext cache in
@@ -36,8 +36,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from src.utils.globals import AppInfo  # noqa: E402
-from src.utils.encryptor import (  # noqa: E402
+from src.Protokoll.utils.globals import AppInfo  # noqa: E402
+from src.Protokoll.utils.encryptor import (  # noqa: E402
     AUTO_BACKUP_KEY_STORE,
     ENCRYPTOR_TYPE_KEY,
     KEY_BACKUP_DIR_ENV_VAR,
@@ -227,7 +227,7 @@ def cmd_backup(args: argparse.Namespace) -> int:
             print(f"  {path}")
         print(
             "\nEach contains the keychain passphrase in the clear. Restore with:\n"
-            "  from src.utils.encryptor import import_key_material\n"
+            "  from src.Protokoll.utils.encryptor import import_key_material\n"
             "  import_key_material(json.load(open(<path>)))"
         )
     return 0

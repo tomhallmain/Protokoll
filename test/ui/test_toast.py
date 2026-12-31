@@ -10,7 +10,7 @@ has twice outlived a test and taken the run down with it.
 import pytest
 from PyQt6.QtWidgets import QFrame, QLabel, QWidget
 
-from src.ui.toast import show_toast
+from src.Protokoll.ui.toast import show_toast
 
 pytestmark = pytest.mark.ui
 

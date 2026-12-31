@@ -12,11 +12,12 @@ import sys
 #: True in a Nuitka-compiled build.
 IS_BUILD = "__compiled__" in globals()
 
-RESOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+#: Three folders above this one, src/Protokoll/utils.
+RESOURCE_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 
 #: The window icon, relative to RESOURCE_ROOT; build_exe.py bundles it and
 #: makes it the Windows executable's icon.
-ICON_FILE = os.path.join("src", "assets", "icon_light.ico")
+ICON_FILE = os.path.join("src", "Protokoll", "assets", "icon_light.ico")
 
 
 def resource_path(*parts: str) -> str:

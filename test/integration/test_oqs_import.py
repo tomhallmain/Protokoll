@@ -1,4 +1,4 @@
-"""src/utils/encryptor.py's import of oqs: the bundled liboqs folder, and
+"""src/Protokoll/utils/encryptor.py's import of oqs: the bundled liboqs folder, and
 liboqs-python's own errors. Each case imports the encryptor in a fresh
 interpreter, since this runs at module load; oqs is a stub there, so
 liboqs-python never tries to build liboqs."""
@@ -10,7 +10,7 @@ import sys
 
 import pytest
 
-from src.utils.app_paths import RESOURCE_ROOT
+from src.Protokoll.utils.app_paths import RESOURCE_ROOT
 
 pytestmark = pytest.mark.integration
 
@@ -27,9 +27,9 @@ sys.modules["oqs"] = None if oqs_stub == "missing" else _Broken("oqs")
 os.environ.pop("OQS_INSTALL_PATH", None)
 if preset:
     os.environ["OQS_INSTALL_PATH"] = preset
-from src.utils import app_paths
+from src.Protokoll.utils import app_paths
 app_paths.RESOURCE_ROOT = resource_root
-from src.utils import encryptor
+from src.Protokoll.utils import encryptor
 print(json.dumps({"install_path": os.environ.get("OQS_INSTALL_PATH"),
                   "oqs": encryptor.KeyEncapsulation is not None}))
 """

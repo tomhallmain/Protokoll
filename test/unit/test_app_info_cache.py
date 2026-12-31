@@ -1,5 +1,5 @@
 """
-Unit tests for src.utils.app_info_cache.AppInfoCache: the encrypted store, its
+Unit tests for src.Protokoll.utils.app_info_cache.AppInfoCache: the encrypted store, its
 backups, and what it refuses to overwrite.
 
 Relies on the root conftest's autouse fixtures for an isolated home, an isolated
@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-import src.utils.app_info_cache as app_info_cache_module
-from src.utils import encryptor
-from src.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
-from src.utils.globals import AppInfo
+import src.Protokoll.utils.app_info_cache as app_info_cache_module
+from src.Protokoll.utils import encryptor
+from src.Protokoll.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 

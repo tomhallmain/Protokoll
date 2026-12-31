@@ -1,3 +1,1 @@
-"""
-Protokoll - A log file management application
-""" 
+"""Holds the application package, Protokoll."""

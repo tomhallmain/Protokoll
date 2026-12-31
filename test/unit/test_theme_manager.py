@@ -7,7 +7,7 @@ processing, no live QApplication needed.
 
 import pytest
 
-from src.utils.theme_manager import ThemeManager
+from src.Protokoll.utils.theme_manager import ThemeManager
 
 pytestmark = pytest.mark.unit
 

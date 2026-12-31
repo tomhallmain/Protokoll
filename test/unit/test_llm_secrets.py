@@ -1,9 +1,9 @@
-"""Unit tests for src.utils.llm_secrets: the LLM API key in the encrypted store."""
+"""Unit tests for src.Protokoll.utils.llm_secrets: the LLM API key in the encrypted store."""
 
 import pytest
 
-import src.utils.llm_secrets as llm_secrets
-from src.utils.llm_secrets import ApiKeyUnreadable, forget_cached_api_key, get_api_key, set_api_key
+import src.Protokoll.utils.llm_secrets as llm_secrets
+from src.Protokoll.utils.llm_secrets import ApiKeyUnreadable, forget_cached_api_key, get_api_key, set_api_key
 
 pytestmark = pytest.mark.unit
 

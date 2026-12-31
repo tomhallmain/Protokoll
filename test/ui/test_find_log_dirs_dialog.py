@@ -10,8 +10,8 @@ import pytest
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QDialog, QMessageBox
 
-from src.internal.log_directory_finder import LogDirectoryFinder
-from src.ui.find_log_dirs_dialog import FindLogDirsDialog
+from src.Protokoll.internal.log_directory_finder import LogDirectoryFinder
+from src.Protokoll.ui.find_log_dirs_dialog import FindLogDirsDialog
 
 pytestmark = pytest.mark.ui
 

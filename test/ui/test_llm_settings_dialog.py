@@ -9,13 +9,13 @@ import threading
 import pytest
 from PyQt6.QtWidgets import QDialog, QMessageBox
 
-import src.ui.llm_settings_dialog as dialog_module
-import src.utils.llm_secrets as llm_secrets
+import src.Protokoll.ui.llm_settings_dialog as dialog_module
+import src.Protokoll.utils.llm_secrets as llm_secrets
 from extensions.llm import HealthStatus
-from src.ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model
-from src.utils.config_manager import ConfigManager
-from src.utils.llm_secrets import ApiKeyUnreadable, get_api_key
-from src.utils.translations import _
+from src.Protokoll.ui.llm_settings_dialog import LLMSettingsDialog, server_lists_model
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.llm_secrets import ApiKeyUnreadable, get_api_key
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 

@@ -1,4 +1,4 @@
-"""Unit tests for src.internal.log_chat: budget, excerpt, messages, file source."""
+"""Unit tests for src.Protokoll.internal.log_chat: budget, excerpt, messages, file source."""
 
 import gzip
 import json
@@ -9,13 +9,13 @@ import sys
 import pytest
 
 from extensions.llm import LLMSettings
-from src.internal import log_chat
-from src.internal.log_chat import (ANSWER_TOKENS, CHARS_PER_TOKEN, SYSTEM_PROMPT, Conversation, Excerpt,
+from src.Protokoll.internal import log_chat
+from src.Protokoll.internal.log_chat import (ANSWER_TOKENS, CHARS_PER_TOKEN, SYSTEM_PROMPT, Conversation, Excerpt,
                                    LogText, LogUnreadable, budget_for, encode_excerpt, file_source,
                                    files_source, prepare_excerpt, prompt_looks_cut, search_source)
-from src.internal.log_entries import find_matches
-from src.utils.custom_formatter import CustomFormatter
-from src.utils.translations import _
+from src.Protokoll.internal.log_entries import find_matches
+from src.Protokoll.utils.custom_formatter import CustomFormatter
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.unit
 

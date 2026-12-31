@@ -41,9 +41,9 @@ def check(name, ok, detail=""):
 
 def require_isolation():
     """Exit unless everything the app reads or writes is the test's own."""
-    from src.utils.app_paths import user_logs_dir
-    from src.utils.globals import AppInfo
-    from src.utils.smoke_test import SCRATCH_DIR_ENV, SMOKE_LOG_SERVICE_NAME, SMOKE_SERVICE_NAME
+    from src.Protokoll.utils.app_paths import user_logs_dir
+    from src.Protokoll.utils.globals import AppInfo
+    from src.Protokoll.utils.smoke_test import SCRATCH_DIR_ENV, SMOKE_LOG_SERVICE_NAME, SMOKE_SERVICE_NAME
 
     scratch = os.environ.get(SCRATCH_DIR_ENV)
     locations = [os.path.expanduser("~"), user_logs_dir(), os.environ.get("PROTOKOLL_CACHE_DIR"),
@@ -59,8 +59,8 @@ def require_isolation():
 
 def serve(report_path):
     """The server process: run.py --mcp under the test identity, printing during calls."""
-    from src.utils.globals import AppInfo
-    from src.utils.smoke_test import SMOKE_APP_IDENTIFIER, SMOKE_LOG_SERVICE_NAME, SMOKE_SERVICE_NAME
+    from src.Protokoll.utils.globals import AppInfo
+    from src.Protokoll.utils.smoke_test import SMOKE_APP_IDENTIFIER, SMOKE_LOG_SERVICE_NAME, SMOKE_SERVICE_NAME
 
     AppInfo.SERVICE_NAME = SMOKE_SERVICE_NAME
     AppInfo.LOG_ENCRYPTION_SERVICE = SMOKE_LOG_SERVICE_NAME
@@ -85,11 +85,11 @@ def serve(report_path):
 
 
 def create_test_data(scratch):
-    from src.internal.tracker import MCP_ACCESS_ALL, Tracker
-    from src.utils.config_manager import ConfigManager
-    from src.utils.encryptor import StreamingLogCipher
-    from src.utils.globals import AppInfo
-    from src.utils.smoke_test import create_smoke_keys
+    from src.Protokoll.internal.tracker import MCP_ACCESS_ALL, Tracker
+    from src.Protokoll.utils.config_manager import ConfigManager
+    from src.Protokoll.utils.encryptor import StreamingLogCipher
+    from src.Protokoll.utils.globals import AppInfo
+    from src.Protokoll.utils.smoke_test import create_smoke_keys
 
     create_smoke_keys()
     logs = os.path.join(scratch, "logs")
@@ -201,7 +201,7 @@ def main():
         print("The MCP SDK is missing: python -m pip install -r requirements-mcp.txt", file=sys.stderr)
         return 1
 
-    from src.utils.smoke_test import SCRATCH_DIR_ENV, isolate_environment
+    from src.Protokoll.utils.smoke_test import SCRATCH_DIR_ENV, isolate_environment
 
     # Both are looked up below the home directory, which is about to change.
     os.environ.setdefault("PYTHONUSERBASE", site.getuserbase())

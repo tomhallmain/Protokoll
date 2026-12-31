@@ -1,11 +1,11 @@
-"""src/utils/smoke_test.py: the isolated environment and the check bookkeeping."""
+"""src/Protokoll/utils/smoke_test.py: the isolated environment and the check bookkeeping."""
 
 import os
 
 import pytest
 
-from src.utils import smoke_test
-from src.utils.globals import AppInfo
+from src.Protokoll.utils import smoke_test
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 
@@ -27,7 +27,7 @@ def test_environment_supplies_passphrases_for_the_smoke_identity(tmp_path):
 
 
 def test_passphrase_variable_matches_what_the_encryptor_reads(monkeypatch):
-    from src.utils import encryptor
+    from src.Protokoll.utils import encryptor
 
     monkeypatch.setenv(smoke_test.passphrase_env_var("SomeService"), "from-env")
     assert encryptor.peek_passphrase("SomeService", "app") == "from-env"
@@ -103,7 +103,7 @@ def test_keyring_check_accepts_another_backend(monkeypatch, tmp_path):
 
 
 def test_oqs_is_required_only_when_expected(monkeypatch, tmp_path):
-    from src.utils import encryptor
+    from src.Protokoll.utils import encryptor
 
     monkeypatch.setattr(encryptor, "KeyEncapsulation", None)
     smoke = smoke_test.SmokeTest(str(tmp_path))

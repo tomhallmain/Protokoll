@@ -14,7 +14,7 @@ from extensions.llm.settings import (
     LLMSettings,
 )
 from extensions.llm.transport import Opener
-from src.utils.translations import _
+from src.Protokoll.utils.translations import _
 
 __all__ = ["Backend", "HealthStatus", "create_backend"]
 

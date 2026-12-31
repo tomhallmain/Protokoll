@@ -16,7 +16,7 @@ must already have requirements-build.txt installed.
 Builds dist/Protokoll (``.exe`` on Windows) from run.py. At its first start it
 unpacks its runtime to ``~/.protokoll/unpacked/protokoll-<build id>``; later
 starts of the same build reuse that folder. It is then smoke-tested with
-``--smoke-test`` in a scratch environment (src/utils/smoke_test.py). Other
+``--smoke-test`` in a scratch environment (src/Protokoll/utils/smoke_test.py). Other
 args are forwarded to Nuitka, e.g. ``--show-scons`` or ``--jobs=4``.
 
 Before compressing the onefile payload, the last step of the compile, the
@@ -36,7 +36,7 @@ encrypted with OQS keys cannot be read by it.
 
 The executable's version information comes from the VERSION file at the repo
 root, which is also bundled, with the build id (build time) in its
-description. src/assets/icon_light.ico is bundled for the window icon and, on
+description. src/Protokoll/assets/icon_light.ico is bundled for the window icon and, on
 Windows, is also the executable's icon. Each build writes ``build/nuitka/build_info.json`` (version, build id,
 whether it has OQS, Python and key package versions, and this checkout's path,
 commit, the commit's tree and a fingerprint of its uncommitted changes),
@@ -70,8 +70,8 @@ DIST_DIR = os.path.join(REPO_ROOT, "dist")
 APP_DATA_SPEC = "{HOME}/.protokoll"
 TARGET_PYTHON = (3, 11)
 VERSION_FILE = "VERSION"
-VERSION_MODULE = os.path.join("src", "utils", "version.py")
-SMOKE_TEST_MODULE = os.path.join("src", "utils", "smoke_test.py")
+VERSION_MODULE = os.path.join("src", "Protokoll", "utils", "version.py")
+SMOKE_TEST_MODULE = os.path.join("src", "Protokoll", "utils", "smoke_test.py")
 BUILD_INFO_PATH = os.path.join(BUILD_DIR, "build_info.json")
 LOCK_PATH = os.path.join(BUILD_DIR, "build-requirements.lock.txt")
 LOG_DIR = os.path.join(REPO_ROOT, "build", "logs")
@@ -83,10 +83,10 @@ MIN_FREE_MEMORY_ENV = "BUILD_MIN_FREE_MEMORY_GB"
 RECORDED_DISTRIBUTIONS = (
     "Nuitka", "PyQt6", "PyQt6-Qt6", "keyring", "cryptography", "chardet", "psutil", "liboqs-python",
 )
-# Same as src/utils/app_paths.ICON_FILE.
-ICON_FILE = os.path.join("src", "assets", "icon_light.ico")
+# Same as src/Protokoll/utils/app_paths.ICON_FILE.
+ICON_FILE = os.path.join("src", "Protokoll", "assets", "icon_light.ico")
 
-# Shipped files, at the same relative paths src/utils/app_paths.resource_path()
+# Shipped files, at the same relative paths src/Protokoll/utils/app_paths.resource_path()
 # resolves them under.
 DATA_FILES = (VERSION_FILE, ICON_FILE)
 LOCALE_DIR = "locale"
@@ -218,7 +218,7 @@ def _write_lock_file(python: str) -> None:
 
 
 def _version_module() -> dict:
-    """src/utils/version.py's globals, loaded without importing the app."""
+    """src/Protokoll/utils/version.py's globals, loaded without importing the app."""
     return runpy.run_path(os.path.join(REPO_ROOT, VERSION_MODULE))
 
 
@@ -238,7 +238,7 @@ def _environment_versions(python: str) -> dict:
 
 
 def _write_build_info(version: str, build_id: str, environment: dict, with_oqs: bool) -> None:
-    """build_info.json, bundled at the resource root (src/utils/version.py reads it)."""
+    """build_info.json, bundled at the resource root (src/Protokoll/utils/version.py reads it)."""
     info = {
         "version": version,
         "build_id": build_id,
@@ -349,7 +349,7 @@ def _oqs_args(python: str, with_oqs: bool) -> list:
             "compiler) or set OQS_INSTALL_PATH to an existing install, then rebuild."
         )
     # The layout liboqs-python searches under OQS_INSTALL_PATH, which
-    # src/utils/encryptor.py points at this folder in the build.
+    # src/Protokoll/utils/encryptor.py points at this folder in the build.
     lib_dir = "bin" if sys.platform == "win32" else "lib"
     logger.info(f"Bundling liboqs: {library}")
     return [
@@ -426,7 +426,7 @@ def _pop_option(args: list, name: str):
 
 def _smoke_test_env(scratch: str) -> dict:
     """The environment for a smoke test with all app data in *scratch*: the one
-    the executable sets up for itself (src/utils/smoke_test.py), also set here
+    the executable sets up for itself (src/Protokoll/utils/smoke_test.py), also set here
     so the scratch directory is the one this script removes afterwards."""
     env = dict(os.environ)
     env.update(runpy.run_path(os.path.join(REPO_ROOT, SMOKE_TEST_MODULE))["smoke_test_environment"](scratch))

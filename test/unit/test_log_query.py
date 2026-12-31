@@ -1,4 +1,4 @@
-"""Unit tests for src.internal.log_query: what the MCP server hands out, and to whom."""
+"""Unit tests for src.Protokoll.internal.log_query: what the MCP server hands out, and to whom."""
 
 import bz2
 import gzip
@@ -7,12 +7,12 @@ import zipfile
 
 import pytest
 
-from src.internal import log_query
-from src.internal.log_query import LogQuery, QueryError
-from src.internal.tracker import MCP_ACCESS_ALL, MCP_ACCESS_NONE, MCP_ACCESS_PLAIN, Tracker
-from src.utils.app_info_cache import AppInfoCache, CacheUnavailable
-from src.utils.config_manager import ConfigManager
-from src.utils.globals import AppInfo
+from src.Protokoll.internal import log_query
+from src.Protokoll.internal.log_query import LogQuery, QueryError
+from src.Protokoll.internal.tracker import MCP_ACCESS_ALL, MCP_ACCESS_NONE, MCP_ACCESS_PLAIN, Tracker
+from src.Protokoll.utils.app_info_cache import AppInfoCache, CacheUnavailable
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 

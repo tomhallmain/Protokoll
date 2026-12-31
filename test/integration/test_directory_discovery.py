@@ -9,7 +9,7 @@ import platform
 
 import pytest
 
-from src.internal.log_directory_finder import LogDirectoryFinder
+from src.Protokoll.internal.log_directory_finder import LogDirectoryFinder
 
 pytestmark = pytest.mark.integration
 

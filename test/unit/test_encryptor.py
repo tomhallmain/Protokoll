@@ -1,5 +1,5 @@
 """
-Unit tests for src.utils.encryptor - the consolidated key store, StreamingLogCipher,
+Unit tests for src.Protokoll.utils.encryptor - the consolidated key store, StreamingLogCipher,
 SymmetricEncryptor and PassphraseManager. Relies on the root conftest's autouse
 `fake_keyring` fixture, so none of this ever touches a real OS keyring - see
 test/conftest.py. The key store tests substitute their own recording keyring on
@@ -19,8 +19,8 @@ import types
 import pytest
 from cryptography.exceptions import InvalidTag
 
-import src.utils.encryptor as enc
-from src.utils.encryptor import (
+import src.Protokoll.utils.encryptor as enc
+from src.Protokoll.utils.encryptor import (
     PassphraseManager,
     StreamingLogCipher,
     encrypt_log_record,
@@ -959,7 +959,7 @@ class TestUnreadableKeyMaterial:
 class TestPortabilityFallbacks:
     """Protokoll is an application without these helpers on its Utils.
 
-    ``utils.utils`` does not resolve to src.utils.utils, so every call lands on
+    ``utils.utils`` does not resolve to src.Protokoll.utils.utils, so every call lands on
     the module's own fallbacks. The applications that do provide the helpers
     have to reach the same answers, or key material lands somewhere different
     in each."""

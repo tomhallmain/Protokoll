@@ -32,8 +32,8 @@ from extensions.llm.types import (
     TokenLogprob,
     Usage,
 )
-from src.utils.logging_setup import get_logger
-from src.utils.translations import _
+from src.Protokoll.utils.logging_setup import get_logger
+from src.Protokoll.utils.translations import _
 
 logger = get_logger("llm.ollama")
 

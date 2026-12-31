@@ -16,8 +16,8 @@ genuine continuation lines.
 import pytest
 from PyQt6.QtCore import Qt
 
-from src.internal.tracker import Tracker
-from src.utils.translations import _
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 def _msg_start(msgid):

@@ -8,15 +8,15 @@ import threading
 import pytest
 from PyQt6.QtWidgets import QDialog, QMessageBox, QPlainTextEdit
 
-import src.ui.log_chat_window as chat_module
+import src.Protokoll.ui.log_chat_window as chat_module
 from extensions.llm import (GenerationResult, LLMGenerationCancelled, LLMResponseException, LLMSettings,
                             StreamChunk, Usage)
-from src.internal.log_chat import LogSource, LogText, LogUnreadable
-from src.internal.log_search import SearchOutcome
-from src.internal.tracker import Tracker
-from src.ui.log_chat_window import LogChatWindow
-from src.utils.config_manager import ConfigManager
-from src.utils.translations import _
+from src.Protokoll.internal.log_chat import LogSource, LogText, LogUnreadable
+from src.Protokoll.internal.log_search import SearchOutcome
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.ui.log_chat_window import LogChatWindow
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 

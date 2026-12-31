@@ -1,4 +1,4 @@
-"""Unit tests for src.mcp_server.server, through the SDK's client in memory. Skipped
+"""Unit tests for src.Protokoll.mcp_server.server, through the SDK's client in memory. Skipped
 without the MCP SDK (requirements-mcp.txt)."""
 
 import logging
@@ -10,9 +10,9 @@ pytest.importorskip("mcp.server.mcpserver")
 import anyio
 from mcp import Client
 
-from src.internal.log_query import (LogFileInfo, LogFileList, LogOverview, LogText, QueryError, SearchMatch,
+from src.Protokoll.internal.log_query import (LogFileInfo, LogFileList, LogOverview, LogText, QueryError, SearchMatch,
                                     SearchResult, SkippedFile, TrackerInfo)
-from src.mcp_server.server import create_server, logger
+from src.Protokoll.mcp_server.server import create_server, logger
 
 pytestmark = pytest.mark.unit
 

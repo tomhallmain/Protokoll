@@ -1,5 +1,5 @@
 """
-Unit tests for src.internal.log_directory_finder.LogDirectoryFinder: custom
+Unit tests for src.Protokoll.internal.log_directory_finder.LogDirectoryFinder: custom
 directory list management and the individual candidate/skip heuristics.
 End-to-end find_log_directories() coverage lives in
 test/integration/test_directory_discovery.py.
@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-from src.internal.log_directory_finder import LogDirectoryFinder
+from src.Protokoll.internal.log_directory_finder import LogDirectoryFinder
 
 pytestmark = pytest.mark.unit
 

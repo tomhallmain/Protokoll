@@ -1,10 +1,10 @@
-"""src/utils/version.py: the version, build info and source state a build records."""
+"""src/Protokoll/utils/version.py: the version, build info and source state a build records."""
 
 import json
 
 import pytest
 
-from src.utils import app_paths, version
+from src.Protokoll.utils import app_paths, version
 
 pytestmark = pytest.mark.unit
 

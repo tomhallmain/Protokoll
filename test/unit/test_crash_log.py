@@ -1,4 +1,4 @@
-"""src/utils/crash_log.py. faulthandler.enable is stubbed, so the test
+"""src/Protokoll/utils/crash_log.py. faulthandler.enable is stubbed, so the test
 process's own fault handling (pytest's) is left as it is."""
 
 import faulthandler
@@ -6,7 +6,7 @@ import fnmatch
 
 import pytest
 
-from src.utils import crash_log
+from src.Protokoll.utils import crash_log
 
 pytestmark = pytest.mark.unit
 
@@ -57,5 +57,5 @@ def test_fault_log_starts_afresh_past_the_size_limit(fault_log, tmp_path, monkey
 
 
 def test_fault_log_name_is_outside_the_log_cleanup_pattern():
-    """src/utils/logging_setup.py deletes old files matching protokoll_*.log."""
+    """src/Protokoll/utils/logging_setup.py deletes old files matching protokoll_*.log."""
     assert not fnmatch.fnmatch(crash_log.FAULT_LOG_NAME, "protokoll_*.log")

@@ -1,4 +1,4 @@
-"""Unit tests for src.mcp_server.launch, which runs without the SDK, and for the log
+"""Unit tests for src.Protokoll.mcp_server.launch, which runs without the SDK, and for the log
 levels it sets."""
 
 import importlib.metadata
@@ -6,8 +6,8 @@ import logging
 
 import pytest
 
-from src.mcp_server import launch
-from src.utils.logging_setup import get_logger, limit_logging
+from src.Protokoll.mcp_server import launch
+from src.Protokoll.utils.logging_setup import get_logger, limit_logging
 
 pytestmark = pytest.mark.unit
 

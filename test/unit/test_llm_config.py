@@ -1,21 +1,21 @@
-"""Unit tests for src.utils.llm_config: settings and shared client from the config."""
+"""Unit tests for src.Protokoll.utils.llm_config: settings and shared client from the config."""
 
 import json
 
 import pytest
 
-import src.utils.llm_config as llm_config
+import src.Protokoll.utils.llm_config as llm_config
 from extensions.llm import GenerationRequest, LLMUnavailable, Message
-from src.utils.config_manager import ConfigManager
-from src.utils.llm_config import (
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.llm_config import (
     TEXT_BACKENDS,
     get_llm_client,
     is_llm_enabled,
     llm_settings_from_config,
     server_id,
 )
-from src.utils.llm_secrets import ApiKeyUnreadable
-from src.utils.translations import _
+from src.Protokoll.utils.llm_secrets import ApiKeyUnreadable
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.unit
 

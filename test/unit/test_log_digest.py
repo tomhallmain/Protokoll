@@ -1,8 +1,8 @@
-"""Unit tests for src.internal.log_digest: levels, grouping, Rails logs, budget."""
+"""Unit tests for src.Protokoll.internal.log_digest: levels, grouping, Rails logs, budget."""
 
 import pytest
 
-from src.internal.log_digest import (POSSIBLE_ERROR, DigestBuilder, build_digest, group_problems, parse_entries,
+from src.Protokoll.internal.log_digest import (POSSIBLE_ERROR, DigestBuilder, build_digest, group_problems, parse_entries,
                                      shorten_middle)
 
 pytestmark = pytest.mark.unit

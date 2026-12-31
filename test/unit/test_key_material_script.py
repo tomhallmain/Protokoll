@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from src.utils.globals import AppInfo
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 

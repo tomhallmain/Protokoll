@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from src.utils import liboqs_prereqs
+from src.Protokoll.utils import liboqs_prereqs
 
 pytestmark = pytest.mark.unit
 

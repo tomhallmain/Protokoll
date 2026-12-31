@@ -8,8 +8,8 @@ import gzip
 
 import pytest
 
-from src.internal.tracker import Tracker
-from src.utils.config_manager import ConfigManager
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.utils.config_manager import ConfigManager
 
 pytestmark = pytest.mark.ui
 

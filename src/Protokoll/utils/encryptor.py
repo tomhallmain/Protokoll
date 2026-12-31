@@ -140,7 +140,7 @@ def _fallback_available_external_drives() -> list:
 
 # These two prefer the host application's Utils and fall back to the
 # implementations above, so the module drops into an application that has no
-# such helpers. Protokoll is one: its Utils lives at src.utils.utils, which
+# such helpers. Protokoll is one: its Utils lives at src.Protokoll.utils.utils, which
 # `utils.utils` does not resolve to, so the fallbacks are what run here. Other
 # apps carrying this module do provide the methods, and key material has to
 # land in the same place in each -- port any change to one into the other

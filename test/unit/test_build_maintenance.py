@@ -1,8 +1,8 @@
-"""src/utils/build_maintenance.py with the cleanup and drift check stubbed."""
+"""src/Protokoll/utils/build_maintenance.py with the cleanup and drift check stubbed."""
 
 import pytest
 
-from src.utils import app_paths, build_maintenance, unpack_cleanup, version
+from src.Protokoll.utils import app_paths, build_maintenance, unpack_cleanup, version
 
 pytestmark = pytest.mark.unit
 

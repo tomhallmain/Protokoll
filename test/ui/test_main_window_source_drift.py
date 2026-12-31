@@ -5,8 +5,8 @@ import threading
 
 import pytest
 
-from src.ui import main_window as main_window_module
-from src.utils.translations import _
+from src.Protokoll.ui import main_window as main_window_module
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 

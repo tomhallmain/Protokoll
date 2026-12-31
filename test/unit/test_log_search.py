@@ -1,15 +1,15 @@
 """
-Unit tests for src.internal.log_search.search_files: driving a search across files,
+Unit tests for src.Protokoll.internal.log_search.search_files: driving a search across files,
 and recording the ones that could not be searched. No Qt.
 """
 
 import pytest
 
-from src.internal import log_search
-from src.internal.log_search import search_files
-from src.utils.file_handler import FileHandler
-from src.utils.globals import AppInfo
-from src.utils.translations import _
+from src.Protokoll.internal import log_search
+from src.Protokoll.internal.log_search import search_files
+from src.Protokoll.utils.file_handler import FileHandler
+from src.Protokoll.utils.globals import AppInfo
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.unit
 

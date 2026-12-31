@@ -1,13 +1,13 @@
 """
-Unit tests for src.internal.tracker.Tracker: log directory management, log file
+Unit tests for src.Protokoll.internal.tracker.Tracker: log directory management, log file
 discovery, and metadata persistence through the encrypted cache.
 """
 
 import pytest
 
-from src.internal.tracker import Tracker, app_identifier_from_log_name
-from src.utils.config_manager import ConfigManager
-from src.utils.globals import AppInfo
+from src.Protokoll.internal.tracker import Tracker, app_identifier_from_log_name
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.unit
 

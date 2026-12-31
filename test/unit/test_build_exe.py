@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from src.utils import app_paths, smoke_test
+from src.Protokoll.utils import app_paths, smoke_test
 
 _BUILD_EXE = app_paths.resource_path("build_exe.py")
 
@@ -51,7 +51,7 @@ def test_unpack_dir_is_where_the_config_manager_writes():
     """The unpack folder sits beside config.json in ~/.protokoll."""
     from pathlib import Path
 
-    from src.utils.config_manager import ConfigManager
+    from src.Protokoll.utils.config_manager import ConfigManager
 
     assert ConfigManager().config_dir == Path(os.path.expanduser("~")) / ".protokoll"
 
@@ -67,7 +67,7 @@ def test_locale_ships_compiled_catalogs_only(build_exe):
 
 
 def test_locale_files_are_where_translations_look(build_exe):
-    from src.utils.translations import I18N
+    from src.Protokoll.utils.translations import I18N
 
     for f in build_exe._locale_files():
         assert os.path.isfile(os.path.join(os.path.dirname(I18N.localedir), f))

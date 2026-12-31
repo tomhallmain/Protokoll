@@ -1,12 +1,12 @@
 """
-Unit tests for src.utils.utils.Utils - pure string/text helpers with no I/O.
+Unit tests for src.Protokoll.utils.utils.Utils - pure string/text helpers with no I/O.
 Expected values below were verified by running the actual implementation directly,
 since pytest itself wasn't installed in the sandbox this suite was first written in.
 """
 
 import pytest
 
-from src.utils.utils import Utils
+from src.Protokoll.utils.utils import Utils
 
 pytestmark = pytest.mark.unit
 

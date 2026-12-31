@@ -1,5 +1,5 @@
 """
-Unit tests for src.utils.config_manager.ConfigManager: the split between the plain
+Unit tests for src.Protokoll.utils.config_manager.ConfigManager: the split between the plain
 config file and the encrypted cache, and the migration off the plaintext files.
 
 Relies on the root conftest's autouse `isolated_app_dirs` (redirects HOME and the
@@ -11,11 +11,11 @@ import json
 
 import pytest
 
-import src.utils.app_info_cache as app_info_cache_module
-from src.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
-from src.internal.log_entries import DEFAULT_MAX_ENTRY_LINES
-from src.utils.config_manager import ConfigManager
-from src.utils.file_handler import FileHandler
+import src.Protokoll.utils.app_info_cache as app_info_cache_module
+from src.Protokoll.utils.app_info_cache import AppInfoCache, CacheUnavailable, ReadOnlyError
+from src.Protokoll.internal.log_entries import DEFAULT_MAX_ENTRY_LINES
+from src.Protokoll.utils.config_manager import ConfigManager
+from src.Protokoll.utils.file_handler import FileHandler
 
 pytestmark = pytest.mark.unit
 
@@ -273,7 +273,7 @@ def test_failed_set_many_changes_nothing(config_manager, monkeypatch):
         raise OSError("disk full")
 
     with monkeypatch.context() as patch:
-        patch.setattr("src.utils.config_manager.os.replace", fail)
+        patch.setattr("src.Protokoll.utils.config_manager.os.replace", fail)
         with pytest.raises(OSError):
             config_manager.set_many({"llm.model": "after"})
     assert config_manager.get("llm.model") == "before"

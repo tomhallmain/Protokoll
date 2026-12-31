@@ -1,5 +1,5 @@
 """
-Unit tests for src.utils.file_handler.FileHandler.
+Unit tests for src.Protokoll.utils.file_handler.FileHandler.
 
 Rewritten from the old test/test_file_handler.py, which was a manual print-based
 script with no assertions that could actually fail a regression.
@@ -12,9 +12,9 @@ import zipfile
 
 import pytest
 
-from src.utils.file_handler import FileHandler
-from src.utils.globals import AppInfo
-from src.utils.translations import _
+from src.Protokoll.utils.file_handler import FileHandler
+from src.Protokoll.utils.globals import AppInfo
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.unit
 

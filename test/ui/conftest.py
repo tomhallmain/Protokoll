@@ -31,7 +31,7 @@ os.environ.setdefault("PYTEST_QT_API", "pyqt6")
 
 import pytest
 
-from src.ui.main_window import MainWindow
+from src.Protokoll.ui.main_window import MainWindow
 
 
 @pytest.fixture

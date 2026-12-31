@@ -1,13 +1,13 @@
-"""src/utils/app_paths.py: bundled resources and the app's own log directory."""
+"""src/Protokoll/utils/app_paths.py: bundled resources and the app's own log directory."""
 
 import os
 import sys
 
 import pytest
 
-from src.utils import app_paths
-from src.utils.translations import I18N
-from src.utils.version import VERSION_FILE
+from src.Protokoll.utils import app_paths
+from src.Protokoll.utils.translations import I18N
+from src.Protokoll.utils.version import VERSION_FILE
 
 pytestmark = pytest.mark.unit
 

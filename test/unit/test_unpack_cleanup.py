@@ -1,4 +1,4 @@
-"""src/utils/unpack_cleanup.py, run as if this were a build unpacked under
+"""src/Protokoll/utils/unpack_cleanup.py, run as if this were a build unpacked under
 tmp_path. The process list is stubbed; every file operation stays in tmp_path."""
 
 import importlib.util
@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from src.utils import app_paths, unpack_cleanup
+from src.Protokoll.utils import app_paths, unpack_cleanup
 
 pytestmark = pytest.mark.unit
 

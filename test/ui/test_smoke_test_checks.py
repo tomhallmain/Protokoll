@@ -9,9 +9,9 @@ import faulthandler
 import pytest
 from PyQt6 import QtCore
 
-from src.ui import qt_message_log
-from src.utils import crash_log, smoke_test
-from src.utils.globals import AppInfo
+from src.Protokoll.ui import qt_message_log
+from src.Protokoll.utils import crash_log, smoke_test
+from src.Protokoll.utils.globals import AppInfo
 
 pytestmark = pytest.mark.ui
 
@@ -72,7 +72,7 @@ def test_fault_log_check_passes(smoke, monkeypatch, tmp_path):
 
 
 def test_qt_check_passes(smoke, qtbot, monkeypatch):
-    from src.utils.theme_manager import ThemeManager
+    from src.Protokoll.utils.theme_manager import ThemeManager
 
     # The stylesheet would stay on the QApplication the other tests share.
     themed = []

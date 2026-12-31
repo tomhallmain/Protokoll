@@ -8,9 +8,9 @@ import re
 import pytest
 from PyQt6.QtCore import QPoint
 
-from src.internal.tracker import Tracker
-from src.utils.file_handler import FileHandler
-from src.utils.translations import _
+from src.Protokoll.internal.tracker import Tracker
+from src.Protokoll.utils.file_handler import FileHandler
+from src.Protokoll.utils.translations import _
 
 pytestmark = pytest.mark.ui
 

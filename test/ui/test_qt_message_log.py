@@ -1,11 +1,11 @@
-"""src/ui/qt_message_log.py: Qt's messages reach Python logging."""
+"""src/Protokoll/ui/qt_message_log.py: Qt's messages reach Python logging."""
 
 import logging
 
 import pytest
 from PyQt6 import QtCore
 
-from src.ui import qt_message_log
+from src.Protokoll.ui import qt_message_log
 
 pytestmark = pytest.mark.ui
 

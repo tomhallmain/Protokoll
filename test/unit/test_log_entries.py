@@ -1,5 +1,5 @@
 """
-Unit tests for src.internal.log_entries - entry boundary detection and search-match
+Unit tests for src.Protokoll.internal.log_entries - entry boundary detection and search-match
 grouping. Pure functions, so these cover the heuristic's edge cases directly rather
 than through the log viewer.
 
@@ -11,7 +11,7 @@ import re
 
 import pytest
 
-from src.internal.log_entries import (
+from src.Protokoll.internal.log_entries import (
     DEFAULT_MAX_ENTRY_LINES,
     count_matches,
     find_matches,

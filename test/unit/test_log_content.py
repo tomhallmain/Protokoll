@@ -1,12 +1,12 @@
 """
-Unit tests for src.internal.log_content - the policy deciding how large log content
+Unit tests for src.Protokoll.internal.log_content - the policy deciding how large log content
 reaches a viewer. Pure functions, so the thresholds are exercised directly rather than
 through the log viewer.
 """
 
 import pytest
 
-from src.internal.log_content import (
+from src.Protokoll.internal.log_content import (
     CHUNK_LINES,
     LARGE_CONTENT_BYTES,
     MAX_LONG_LINE_CHARS,

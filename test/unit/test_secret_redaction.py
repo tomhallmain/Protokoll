@@ -1,8 +1,8 @@
-"""Unit tests for src.internal.secret_redaction."""
+"""Unit tests for src.Protokoll.internal.secret_redaction."""
 
 import pytest
 
-from src.internal.secret_redaction import MASK, redact
+from src.Protokoll.internal.secret_redaction import MASK, redact
 
 pytestmark = pytest.mark.unit
 

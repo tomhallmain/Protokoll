@@ -14,7 +14,7 @@ pytestmark = pytest.mark.unit
 
 _ROOT = Path(__file__).resolve().parents[3]
 _PACKAGE = _ROOT / "extensions" / "llm"
-_ALLOWED_MODULES = {"src.utils.logging_setup", "src.utils.translations"}
+_ALLOWED_MODULES = {"src.Protokoll.utils.logging_setup", "src.Protokoll.utils.translations"}
 
 
 def _imported_modules(path):
