@@ -85,6 +85,27 @@ def test_level_lookalikes_do_not_start_an_entry(line):
     assert not is_entry_start(line)
 
 
+@pytest.mark.parametrize("line", [
+    pytest.param("F, [2026-12-31T10:00:00.000000 #42] FATAL -- : boom", id="rails-fatal"),
+    pytest.param("W, [2026-12-31T10:00:00.000000 #42]  WARN -- : slow", id="rails-warn"),
+    pytest.param("CRITICAL out of memory", id="critical"),
+    pytest.param("\x1b[31;1m2026-12-31 10:00:00,000 - app - CRITICAL - boom\x1b[0m", id="colored"),
+])
+def test_further_levels_and_colored_lines_start_an_entry(line):
+    assert is_entry_start(line)
+
+
+@pytest.mark.parametrize("line", ["\x1b[31m  indented frame ERROR\x1b[0m", "WARNED twice", "FATALITY"])
+def test_color_and_new_levels_do_not_loosen_the_rules(line):
+    assert not is_entry_start(line)
+
+
+def test_limit_to_line_start_skips_the_whole_word_warning():
+    content = "WARNING database slow\n"
+    assert find_matches(content, None, "database", limit_to_line_start=True)
+    assert not find_matches(content, None, "ing", limit_to_line_start=True)
+
+
 def test_level_buried_late_in_a_line_does_not_start_an_entry():
     """Bounded prefix: a level word deep inside a long message isn't a header."""
     assert not is_entry_start("x" * 90 + " ERROR mentioned in passing")

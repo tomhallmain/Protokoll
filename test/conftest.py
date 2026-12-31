@@ -15,6 +15,8 @@ import os
 import shutil
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 
 # Ensure the project root is on sys.path so `import src...` works regardless of
 # which directory pytest is invoked from.
@@ -67,6 +69,13 @@ try:
 except ImportError:  # no keyring/cryptography here, so nothing can reach a real store
     encryptor_module = None
     AppInfoCache = None
+
+try:
+    from extensions.llm.usage import reset_usage
+    from src.utils.llm_config import clear_llm_client
+    from src.utils.llm_secrets import forget_cached_api_key
+except ImportError:
+    reset_usage = clear_llm_client = forget_cached_api_key = None
 
 
 class FakeKeyring:
@@ -192,6 +201,28 @@ def reset_encryptor_cache():
         encryptor_module.clear_key_store_cache()
         encryptor_module._auto_backup_warned.clear()
 
+    _reset()
+    yield
+    _reset()
+
+
+@pytest.fixture(autouse=True)
+def isolated_llm(monkeypatch):
+    """
+    Refuse every HTTP connection, so no test reaches an LLM server running on the
+    developer's machine, and reset the process-wide LLM state: the shared client,
+    failure counts, request counts and the decrypted API key.
+    """
+    def refuse(*_args, **_kwargs):
+        raise urllib.error.URLError(ConnectionRefusedError("connections are blocked in tests"))
+
+    def _reset():
+        if clear_llm_client is not None:
+            clear_llm_client()
+            forget_cached_api_key()
+            reset_usage()
+
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
     _reset()
     yield
     _reset()

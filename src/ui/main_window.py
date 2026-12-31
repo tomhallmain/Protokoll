@@ -5,19 +5,23 @@ import time
 
 from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
                             QPushButton, QLabel, QLineEdit, QTextEdit,
-                            QListWidget, QListWidgetItem, QFileDialog, QMessageBox, QFrame, QMenu,
+                            QListWidget, QListWidgetItem, QDialog, QFileDialog, QMessageBox, QFrame, QMenu,
                             QToolButton, QStyle, QSpinBox)
 from PyQt6.QtCore import Qt, QSize, QTimer, pyqtSignal
 from PyQt6.QtGui import QFont, QPalette, QColor, QFontMetrics, QTextCursor
 
 from ..internal import log_content, log_entries, log_search
+from ..internal.log_chat import LogText, file_source, files_source, search_source, text_source
 from ..internal.tracker import Tracker
 from ..utils.config_manager import ConfigManager
 from ..utils.file_handler import FileHandler
 from ..utils.theme_manager import ThemeManager
+from ..utils.llm_config import is_llm_enabled
 from ..utils.logging_setup import get_logger
 from ..utils.translations import _
 from ..utils.utils import Utils
+from .llm_settings_dialog import LLMSettingsDialog
+from .log_chat_window import LogChatWindow
 from .log_workers import LoadResult, LogLoadThread, LogRangeLoadThread, LogSearchThread
 from .toast import show_toast
 from .tracker_dialog import DELETE_REQUESTED, TrackerDialog
@@ -29,6 +33,9 @@ logger = get_logger('ui.main_window')
 AUTO_REFRESH_BACKOFF = 4
 #: Floor for the configured auto-refresh interval.
 MIN_AUTO_REFRESH_INTERVAL_MS = 200
+#: Listed among a tracker's files, but left out when all of them are analyzed: such
+#: files hold settings, credentials among them.
+SETTINGS_FILE_EXTENSIONS = ('.ini', '.conf', '.cfg', '.yaml', '.yml', '.xml')
 
 class MainWindow(QMainWindow):
     #: A log file's content (or the reason it can't be shown) is on screen.
@@ -46,6 +53,9 @@ class MainWindow(QMainWindow):
         # a worker's result is shown only if no request has been made since.
         self._generation = 0
         self._workers = []
+        self._chat_window = None
+        # (search text, SearchOutcome) while a search with matches is on screen.
+        self._shown_search = None
         # The plain-file view "Load earlier lines" extends (a LoadResult whose
         # read_info has a start_offset past 0), else None.
         self._shown = None
@@ -195,7 +205,7 @@ class MainWindow(QMainWindow):
         self.limit_to_line_start.setCheckable(True)
         self.limit_to_line_start.setChecked(self.config_manager.get(ConfigManager.SEARCH_LIMIT_TO_LINE_START))
         self.limit_to_line_start.setText("^")
-        self.limit_to_line_start.setToolTip(_("Match only at start of log line (after level: INFO, ERROR, WARNING, DEBUG, TRACE)"))
+        self.limit_to_line_start.setToolTip(_("Match only at start of log line (after level: INFO, ERROR, WARNING, DEBUG, TRACE, CRITICAL, FATAL)"))
         self.limit_to_line_start.toggled.connect(self._save_search_settings)
         
         self.search_all_files = QToolButton()
@@ -291,10 +301,34 @@ class MainWindow(QMainWindow):
         open_editor_btn.setMenu(editor_menu)
         search_layout.addWidget(open_editor_btn)
         
+        self.llm_btn = QToolButton()
+        self.llm_btn.setObjectName("llmButton")
+        self.llm_btn.setText(_("LLM"))
+        self.llm_btn.setToolTip(_("Language model features"))
+        self.llm_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        llm_menu = QMenu(self.llm_btn)
+        llm_menu.setToolTipsVisible(True)
+        llm_menu.aboutToShow.connect(self._update_llm_menu)
+        self.analyze_file_action = llm_menu.addAction(_("Analyze File..."))
+        self.analyze_file_action.triggered.connect(self.analyze_log_file)
+        self.analyze_all_action = llm_menu.addAction(_("Analyze All Files of the Tracker..."))
+        self.analyze_all_action.triggered.connect(self.analyze_all_log_files)
+        self.explain_selection_action = llm_menu.addAction(_("Explain Selection..."))
+        self.explain_selection_action.triggered.connect(self.explain_selection)
+        self.discuss_search_action = llm_menu.addAction(_("Discuss Search Results..."))
+        self.discuss_search_action.triggered.connect(self.discuss_search_results)
+        llm_menu.addSeparator()
+        self.llm_settings_action = llm_menu.addAction(_("LLM Settings..."))
+        self.llm_settings_action.triggered.connect(self.open_llm_settings)
+        self.llm_btn.setMenu(llm_menu)
+        search_layout.addWidget(self.llm_btn)
+
         # Log viewer
         self.log_viewer = QTextEdit()
         self.log_viewer.setObjectName("logViewer")
         self.log_viewer.setReadOnly(True)
+        self.log_viewer.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.log_viewer.customContextMenuRequested.connect(self._show_viewer_menu)
         self.setup_log_viewer()
         
         # Offered only while a plain file's view starts part way through it.
@@ -587,6 +621,7 @@ class MainWindow(QMainWindow):
         self._auto_refresh_view = None
         if not keep_view:
             self._shown = None
+            self._shown_search = None
             self.load_earlier_btn.hide()
         return self._generation
 
@@ -1130,6 +1165,8 @@ class MainWindow(QMainWindow):
             self._show_all_files_outcome(outcome, worker.search_text)
         else:
             self._show_single_file_outcome(outcome, worker.search_text)
+        if outcome.file_results and self._is_current(generation):
+            self._shown_search = (worker.search_text, outcome)
         self.search_finished.emit()
 
     def _on_search_failed(self, generation, message):
@@ -1345,11 +1382,106 @@ class MainWindow(QMainWindow):
             self.config_manager.set(ConfigManager.CUSTOM_EDITOR_COMMAND, '')
             show_toast(self, _("Custom editor cleared"))
 
+    def _update_llm_menu(self):
+        """Offer what can be used now, and say why where it cannot."""
+        enabled = is_llm_enabled(self.config_manager)
+        for action, available, missing, description in (
+                (self.analyze_file_action, bool(self.get_current_log_file_path()),
+                 _("Select a log file first."),
+                 _("Ask a language model about the selected log file")),
+                (self.analyze_all_action, bool(self._analyzable_files()),
+                 _("Select a tracker with log files first."),
+                 _("Ask a language model about all log files of this tracker together")),
+                (self.explain_selection_action, self.log_viewer.textCursor().hasSelection(),
+                 _("Select text in the log viewer first."),
+                 _("Ask a language model about the text selected in the log viewer")),
+                (self.discuss_search_action, self._shown_search is not None,
+                 _("Search for something first."),
+                 _("Ask a language model about the entries the search found"))):
+            action.setEnabled(enabled and available)
+            if not enabled:
+                action.setToolTip(_("Enable the LLM features in the LLM settings first."))
+            else:
+                action.setToolTip(description if available else missing)
+
+    def _viewer_menu(self):
+        """The log viewer's context menu."""
+        self._update_llm_menu()
+        menu = self.log_viewer.createStandardContextMenu()
+        menu.setToolTipsVisible(True)
+        menu.addSeparator()
+        menu.addAction(self.explain_selection_action)
+        return menu
+
+    def _show_viewer_menu(self, position):
+        menu = self._viewer_menu()
+        menu.exec(self.log_viewer.viewport().mapToGlobal(position))
+        menu.deleteLater()
+
+    def _open_chat(self, source):
+        """Open a conversation about *source*; the user's question sends it."""
+        if self._chat_window is None:
+            self._chat_window = LogChatWindow(self.config_manager, self)
+        self._chat_window.show_source(source)
+
+    def analyze_log_file(self):
+        file_path = self.get_current_log_file_path()
+        if file_path:
+            self._open_chat(file_source(
+                file_path, self.config_manager.get(ConfigManager.MAX_LOAD_BYTES),
+                self._log_key_candidates(file_path)))
+
+    def _analyzable_files(self):
+        """The listed files that can be logs, the most recent first."""
+        paths = [self.files_list.item(row).data(Qt.ItemDataRole.UserRole)
+                 for row in range(self.files_list.count())]
+        return [path for path in paths if not path.lower().endswith(SETTINGS_FILE_EXTENSIONS)]
+
+    def analyze_all_log_files(self):
+        file_paths = self._analyzable_files()
+        if self.current_tracker and file_paths:
+            self._open_chat(files_source(
+                _("All logs of {0}").format(self.current_tracker.name), file_paths,
+                self.config_manager.get(ConfigManager.MAX_LOAD_BYTES),
+                self.current_tracker.log_key_candidates))
+
+    def explain_selection(self):
+        # Qt separates lines of a selection with U+2029 and keeps spaces as U+00A0.
+        text = self.log_viewer.textCursor().selectedText()
+        text = text.replace("\u2029", "\n").replace("\u2028", "\n").replace("\xa0", " ")
+        if not text.strip():
+            return
+        if self._shown_search is not None:
+            file_paths = [path for path, _blocks in self._shown_search[1].file_results]
+        else:
+            file_paths = [self.get_current_log_file_path()]
+        file_paths = [path for path in file_paths if path]
+        file_name = os.path.basename(file_paths[0]) if len(file_paths) == 1 else ""
+        self._open_chat(text_source(
+            _("Selection from {0}").format(file_name) if file_name else _("Selection"),
+            [LogText(f"selection from {file_name}" if file_name else "selection", text)],
+            any(FileHandler.is_encrypted_log(path) for path in file_paths)))
+
+    def discuss_search_results(self):
+        if self._shown_search is not None:
+            search_text, outcome = self._shown_search
+            self._open_chat(search_source(
+                _("Search results for \"{0}\"").format(search_text), outcome.file_results))
+
+    def open_llm_settings(self):
+        """Edit the LLM server settings"""
+        dialog = LLMSettingsDialog(self.config_manager, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            show_toast(self, _("LLM settings saved"))
+        dialog.deleteLater()
+
     def closeEvent(self, event):
         """Handle window close event"""
         # Destroying a QThread that is still running aborts the process, so
         # outstanding workers are stopped where they can be and waited for.
         self._auto_refresh_timer.stop()
+        if self._chat_window is not None:
+            self._chat_window.close()
         self._begin_viewer_update()
         for worker in self._workers:
             worker.wait()

@@ -54,6 +54,16 @@ class ConfigManager:
     SEARCH_CONTEXT_AFTER = "search.context_after"
     SEARCH_MULTILINE_ENTRIES = "search.multiline_entries"
     SEARCH_MAX_ENTRY_LINES = "search.max_entry_lines"
+    LLM_ENABLED = "llm.enabled"
+    LLM_BACKEND = "llm.backend"
+    LLM_BASE_URL = "llm.base_url"
+    LLM_MODEL = "llm.model"
+    LLM_TIMEOUT_SECONDS = "llm.timeout_seconds"
+    LLM_CONTEXT_LENGTH = "llm.context_length"
+    LLM_KEEP_ALIVE = "llm.keep_alive"
+    LLM_DAILY_REQUEST_LIMIT = "llm.daily_request_limit"
+    LLM_MAX_PROMPT_CHARS = "llm.max_prompt_chars"
+    LLM_MAX_HISTORY_CHARS = "llm.max_history_chars"
 
     LEGACY_TRACKERS_DIRNAME = "trackers"
     LEGACY_CUSTOM_LOG_DIRS_FILENAME = "custom_log_dirs.json"
@@ -100,6 +110,25 @@ class ConfigManager:
                 "context_after": 0,
                 "multiline_entries": True,
                 "max_entry_lines": DEFAULT_MAX_ENTRY_LINES
+            },
+            # The API key is not among these: it goes to the encrypted store.
+            "llm": {
+                "enabled": False,
+                "backend": "ollama",
+                # Blank: the backend's own local address.
+                "base_url": "",
+                # Blank: the first model a local server lists.
+                "model": "",
+                "timeout_seconds": 180,
+                # Ollama only, in tokens. Sent with each request because Ollama's
+                # own default can be 4096, too small for a log excerpt. 0 leaves
+                # it to the server.
+                "context_length": 16384,
+                "keep_alive": "",
+                # Servers on other machines only; 0: no limit.
+                "daily_request_limit": 0,
+                "max_prompt_chars": 60000,
+                "max_history_chars": 16000
             }
         }
 
@@ -185,6 +214,33 @@ class ConfigManager:
             config = config[k]
         config[keys[-1]] = value
         self.save_config()
+
+    def set_many(self, values: Dict[str, Any]) -> None:
+        """Set several config.json values with one write.
+
+        Raises OSError, with nothing changed, if the file cannot be written.
+        """
+        updated = copy.deepcopy(self.config)
+        for key, value in values.items():
+            if self._is_cache_key(key):
+                raise ValueError(f"{key} is not a config.json setting")
+            *sections, name = key.split('.')
+            target = updated
+            for section in sections:
+                if not isinstance(target.get(section), dict):
+                    target[section] = {}
+                target = target[section]
+            target[name] = value
+
+        tmp_path = self.config_file.with_name(self.config_file.name + ".tmp")
+        try:
+            with open(tmp_path, 'w', encoding='utf-8') as f:
+                json.dump(updated, f, indent=4)
+            os.replace(tmp_path, self.config_file)
+        except OSError:
+            tmp_path.unlink(missing_ok=True)
+            raise
+        self.config = updated
 
     def flush_cache(self) -> None:
         """Write out pending cache changes, at a point where a pause is acceptable."""

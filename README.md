@@ -15,6 +15,7 @@ A desktop application for managing and viewing log files across different projec
 - Automatic log file discovery and tracking
 - Project-based log organization
 - Advanced log viewing and searching capabilities
+- Optional log analysis with a language model, local or hosted
 - Persistent session state (remembers last selected tracker and log file)
 
 ## Installation
@@ -82,6 +83,36 @@ encrypted at rest. The keys for them are backed up automatically to an external
 drive (set `PROTOKOLL_KEY_BACKUP_DIR` to choose where). Run
 `python scripts/key_material.py` to check that backup's state, or `backup` to
 take one by hand.
+
+## Log analysis with a language model
+
+Off by default. **LLM > LLM Settings...** in the search bar enables it and tests the
+connection:
+
+- **Ollama** (default): install it and pull a model. *Context size* sets how much of a
+  log fits; a larger one needs more graphics memory.
+- **OpenAI-compatible**: Basalt, llama.cpp, LM Studio, vLLM or a hosted service. Give
+  the URL including `/v1`. The server sets its own context size, so choose *Log excerpt
+  (characters)* to suit it: allow about three characters per token and leave room for
+  the conversation and the answer.
+- **Anthropic**: hosted and paid; needs an API key and a model name.
+
+The same menu then opens a conversation about the selected file, all files of the
+tracker, the text selected in the viewer, or the search results on screen. A log too
+long for the excerpt is condensed first: entries are counted per level, similar errors
+are grouped, across files too, and the last entries are added. The model sees that
+excerpt and nothing else, so check its conclusions against the log.
+
+**Privacy.** Nothing is sent before you ask a question, and *Show Sent Text* shows what
+went out with the last one. For a server on another machine, recognizable credentials
+are masked, which does not catch every one, and the app asks before sending text from an
+encrypted log. Conversations are kept in memory only.
+
+**Cost.** Hosted services charge per request, by its length. *Requests per day* limits
+the requests to servers on other machines.
+
+The API key is kept in the encrypted key store. Storing one also triggers the automatic
+backup described above.
 
 ## Usage
 

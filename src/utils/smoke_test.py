@@ -243,6 +243,19 @@ class SmokeTest:
         path = enable_fault_log()
         self.check("fault log", os.path.isfile(path), path)
 
+    def check_llm(self) -> None:
+        """A client for every offered backend; no request is sent. The backends
+        are imported on first use, so a build missing one fails here."""
+        from extensions.llm import LLMClient
+
+        from .config_manager import ConfigManager
+        from .llm_config import TEXT_BACKENDS, llm_settings_from_config
+
+        config = ConfigManager()
+        for backend in TEXT_BACKENDS:
+            client = LLMClient(llm_settings_from_config(config, backend=backend, api_key=""))
+            self.check(f"LLM backend {backend}", client.backend is not None)
+
     def _qt_app(self):
         """The QApplication, created on first use and kept for the rest of the
         run: PyQt destroys one nothing references, and an event loop without
@@ -327,6 +340,7 @@ def run_smoke_test(scratch: str, expect_oqs: bool = False) -> int:
     smoke.guarded("OQS key encapsulation", lambda: smoke.check_oqs(expect_oqs))
     smoke.guarded("process list", smoke.check_process_list)
     smoke.guarded("fault log", smoke.check_fault_log)
+    smoke.guarded("LLM backends", smoke.check_llm)
     smoke.guarded("Qt", smoke.check_qt)
     smoke.guarded("Qt worker thread", smoke.check_qt_thread)
     return smoke.result()

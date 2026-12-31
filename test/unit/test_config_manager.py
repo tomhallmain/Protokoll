@@ -247,3 +247,40 @@ def test_an_unreadable_cache_is_never_overwritten(config_manager):
     reopened.flush_cache()
 
     assert cache_file.read_bytes() == b"not an encrypted cache"
+
+
+def test_set_many_writes_once_and_keeps_other_settings(config_manager):
+    config_manager.set("search.use_regex", True)
+    config_manager.set_many({"llm.model": "m", "llm.enabled": True})
+    assert config_manager.get("llm.model") == "m"
+    reopened = ConfigManager()
+    assert reopened.get("llm.model") == "m"
+    assert reopened.get("llm.enabled") is True
+    assert reopened.get("search.use_regex") is True
+
+
+def test_set_many_replaces_a_section_of_the_wrong_type(config_manager):
+    config_manager.config["llm"] = None
+    config_manager.set_many({"llm.model": "m"})
+    assert ConfigManager().get("llm.model") == "m"
+
+
+def test_failed_set_many_changes_nothing(config_manager, monkeypatch):
+    config_manager.set("llm.model", "before")
+    written = config_manager.config_file.read_text(encoding="utf-8")
+
+    def fail(*_args):
+        raise OSError("disk full")
+
+    with monkeypatch.context() as patch:
+        patch.setattr("src.utils.config_manager.os.replace", fail)
+        with pytest.raises(OSError):
+            config_manager.set_many({"llm.model": "after"})
+    assert config_manager.get("llm.model") == "before"
+    assert config_manager.config_file.read_text(encoding="utf-8") == written
+    assert not list(config_manager.config_dir.glob("*.tmp"))
+
+
+def test_set_many_refuses_keys_of_the_encrypted_cache(config_manager):
+    with pytest.raises(ValueError):
+        config_manager.set_many({"last_tracker": "my-app"})

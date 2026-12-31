@@ -1,20 +1,160 @@
 # Translations template for APPLICATION.
-# Copyright (C) 2026 AUTHOR NAME <author@example.com>
+# Copyright (C) 2026 THOMAS HALL <tomhall.main@gmail.com>
 # This file is distributed under the same license as the APPLICATION project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: APPLICATION 1.0\n"
-"Report-Msgid-Bugs-To: Translator Name <translator@example.com>\n"
-"POT-Creation-Date: 2026-12-30 22:33-0500\n"
-"PO-Revision-Date: 2026-12-30 22:33-0500\n"
+"Report-Msgid-Bugs-To: Thomas Hall <tomhall.main@gmail.com>\n"
+"POT-Creation-Date: 2026-12-31 12:32-0500\n"
+"PO-Revision-Date: 2026-12-31 12:32-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
+
+#: extensions/llm/client.py:267
+msgid "The LLM server at {0} lists no models"
+msgstr ""
+
+#: extensions/llm/client.py:282
+msgid "The configured LLM does not accept images"
+msgstr ""
+
+#: extensions/llm/client.py:284
+msgid "The configured LLM does not accept video"
+msgstr ""
+
+#: extensions/llm/client.py:286
+msgid "The configured LLM does not accept documents"
+msgstr ""
+
+#: extensions/llm/client.py:288
+msgid "The configured LLM does not accept audio"
+msgstr ""
+
+#: extensions/llm/client.py:327
+msgid "The LLM server at {0} failed {1} times in a row; requests resume after a pause"
+msgstr ""
+
+#: extensions/llm/client.py:360
+msgid "The {0} server at {1} does not know the model \"{2}\": {3}"
+msgstr ""
+
+#: extensions/llm/client.py:373
+msgid "LLM generation failed: {0}"
+msgstr ""
+
+#: extensions/llm/client.py:420
+msgid "The LLM did not finish within {0} seconds"
+msgstr ""
+
+#: extensions/llm/json_extract.py:63
+msgid "The LLM response contains no JSON object"
+msgstr ""
+
+#: extensions/llm/json_extract.py:67
+msgid "The LLM response has no JSON key \"{0}\""
+msgstr ""
+
+#: extensions/llm/transport.py:99 extensions/llm/transport.py:106
+msgid "The LLM server at {0} did not respond within {1} seconds"
+msgstr ""
+
+#: extensions/llm/transport.py:102 extensions/llm/transport.py:109
+msgid "Cannot reach the LLM server at {0}: {1}"
+msgstr ""
+
+#: extensions/llm/transport.py:129
+msgid "The LLM server at {0} answered HTTP {1}: {2}"
+msgstr ""
+
+#: extensions/llm/transport.py:140
+msgid "The LLM server at {0} sent a response that is not JSON: {1}"
+msgstr ""
+
+#: extensions/llm/transport.py:154
+msgid "The LLM server stopped sending for {0} seconds"
+msgstr ""
+
+#: extensions/llm/transport.py:159
+msgid "The LLM response stream broke off: {0}"
+msgstr ""
+
+#: extensions/llm/usage.py:93
+msgid "The daily limit of {0} LLM requests to {1} is reached"
+msgstr ""
+
+#: extensions/llm/backends/__init__.py:35
+msgid "The LLM backend \"{0}\" is not available yet"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:77
+msgid "This LLM backend does not accept {0}"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:206 extensions/llm/backends/openai_compat.py:282
+msgid "The LLM server sent a stream event that is not JSON: {0}"
+msgstr ""
+
+#: extensions/llm/backends/anthropic.py:213 extensions/llm/backends/openai_compat.py:288
+msgid "The LLM server reported an error: {0}"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:57
+msgid "Ollama accepts images only, not video or documents"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:220
+msgid "Ollama reported an error: {0}"
+msgstr ""
+
+#: extensions/llm/backends/ollama.py:232
+msgid "Ollama sent a stream line that is not JSON: {0}"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:101
+msgid "This LLM backend does not accept documents"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:103
+msgid "This LLM backend does not accept audio"
+msgstr ""
+
+#: extensions/llm/backends/openai_compat.py:261
+msgid "The LLM response contains no choices"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:62
+msgid "The audio service needs a question"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:67
+msgid "The audio service accepts audio only"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:70
+msgid "The audio service needs an audio file"
+msgstr ""
+
+#: extensions/llm/backends/systemone.py:104
+msgid "The audio service sent no probability: {0}"
+msgstr ""
+
+#: src/internal/log_chat.py:205 src/internal/log_chat.py:209
+msgid "The log cannot be read: {0}"
+msgstr ""
+
+#: src/internal/log_chat.py:211 test/unit/test_log_chat.py:116
+msgid "The log is empty."
+msgstr ""
+
+#: src/internal/log_chat.py:259
+msgid "None of the logs can be read."
+msgstr ""
 
 #: src/internal/log_directory_finder.py:113 src/internal/tracker.py:75 src/internal/tracker.py:101
 #: src/ui/tracker_dialog.py:264
@@ -49,7 +189,7 @@ msgstr ""
 msgid "Error removing custom directory: {0}"
 msgstr ""
 
-#: src/internal/log_search.py:57 src/ui/main_window.py:777 src/ui/main_window.py:835
+#: src/internal/log_search.py:57 src/ui/main_window.py:812 src/ui/main_window.py:870
 msgid "Unknown error"
 msgstr ""
 
@@ -73,7 +213,7 @@ msgstr ""
 msgid "Add Selected"
 msgstr ""
 
-#: src/ui/find_log_dirs_dialog.py:105 src/ui/tracker_dialog.py:154
+#: src/ui/find_log_dirs_dialog.py:105 src/ui/llm_settings_dialog.py:166 src/ui/tracker_dialog.py:154
 msgid "Cancel"
 msgstr ""
 
@@ -85,360 +225,810 @@ msgstr ""
 msgid "Found {0} exact matches and {1} potential matches"
 msgstr ""
 
-#: src/ui/main_window.py:103
+#: src/ui/llm_settings_dialog.py:32
+msgid "Ollama"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:33
+msgid "OpenAI-compatible (Basalt, llama.cpp, LM Studio, vLLM)"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:34
+msgid "Anthropic (Claude, paid)"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:90 src/ui/llm_settings_dialog.py:421
+msgid "LLM Settings"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:96
+msgid "Enable LLM features"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:103
+msgid "Backend:"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:106
+msgid "Server URL (blank = default):"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:110
+msgid "Model:"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:114
+msgid "API key:"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:115
+msgid "Delete the stored API key"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:119
+msgid " s"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:121
+msgid "Models that reason before answering get at least 300 seconds. Questions about a log get extra time for reading it."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:123
+msgid "Timeout:"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:126
+msgid "Server default"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:128
+msgid "Context size in tokens. A larger one takes longer log excerpts and needs more graphics memory."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:129
+msgid "Context size (Ollama):"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:132
+msgid "e.g. 10m, or -1 to keep the model loaded"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:133
+msgid "Keep model loaded (Ollama):"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:136
+msgid "No limit"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:137
+msgid "Applies to servers on other machines only."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:138
+msgid "Requests per day:"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:141
+msgid "The most characters of a log sent with a question."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:142
+msgid "Log excerpt (characters):"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:145
+msgid "The most characters of earlier questions and answers sent along."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:146
+msgid "Conversation (characters):"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:150
+msgid "This server is on another machine: log contents you send to it leave this computer."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:154
+msgid "Test Connection"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:165
+msgid "Save"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:167
+msgid "Reset to Defaults"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:275
+msgid "required for a server on another machine"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:276
+msgid "blank = first model the server lists"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:312
+msgid "checking for a stored key..."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:314 test/ui/test_llm_settings_dialog.py:129
+msgid "the stored key cannot be read; enter it again"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:316 test/ui/test_llm_settings_dialog.py:123
+msgid "stored for this server; blank keeps it"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:318
+msgid "none stored for this server"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:348
+msgid "Testing {0}..."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:369
+msgid "Test failed: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:377 test/ui/test_llm_settings_dialog.py:229
+msgid "Not reachable: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:379
+msgid "Reachable."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:379
+msgid "Reachable, but not ready: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:382
+msgid "Could not list models: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:384
+msgid "The server lists no models."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:390
+msgid "Models: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:393 test/ui/test_llm_settings_dialog.py:220
+msgid "The model \"{0}\" is not among them."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:407
+msgid "Choose a model for a server on another machine. \"Test Connection\" lists the ones it offers."
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:413 test/ui/test_llm_settings_dialog.py:163
+msgid "The settings were not saved: {0}"
+msgstr ""
+
+#: src/ui/llm_settings_dialog.py:416
+msgid "The settings were saved, but the stored API key could not be changed."
+msgstr ""
+
+#: src/ui/log_chat_window.py:123
+msgid "Log Analysis"
+msgstr ""
+
+#: src/ui/log_chat_window.py:132
+msgid "Show Sent Text"
+msgstr ""
+
+#: src/ui/log_chat_window.py:148
+msgid "Summarize Errors"
+msgstr ""
+
+#: src/ui/log_chat_window.py:150
+msgid "Summarize the errors and warnings in this log: which kinds are there, how often did each occur, and which matter most?"
+msgstr ""
+
+#: src/ui/log_chat_window.py:152
+msgid "Find the Cause"
+msgstr ""
+
+#: src/ui/log_chat_window.py:154
+msgid "What is the most likely cause of the most serious error in this log, and what should I check first?"
+msgstr ""
+
+#: src/ui/log_chat_window.py:156
+msgid "Explain"
+msgstr ""
+
+#: src/ui/log_chat_window.py:158
+msgid "Explain these log entries: what do they mean, and do they point to a problem?"
+msgstr ""
+
+#: src/ui/log_chat_window.py:163
+msgid "Copy"
+msgstr ""
+
+#: src/ui/log_chat_window.py:164
+msgid "Copy the whole conversation"
+msgstr ""
+
+#: src/ui/log_chat_window.py:167
+msgid "New"
+msgstr ""
+
+#: src/ui/log_chat_window.py:168
+msgid "Start over with the current contents of the log"
+msgstr ""
+
+#: src/ui/log_chat_window.py:176
+msgid "Ask about this log..."
+msgstr ""
+
+#: src/ui/log_chat_window.py:178
+msgid "Send"
+msgstr ""
+
+#: src/ui/log_chat_window.py:180
+msgid "Stop"
+msgstr ""
+
+#: src/ui/log_chat_window.py:204
+msgid "Nothing is sent until you ask a question."
+msgstr ""
+
+#: src/ui/log_chat_window.py:205 src/ui/log_chat_window.py:346
+msgid "Log: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:240
+msgid "You: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:242
+msgid "Reading the log..."
+msgstr ""
+
+#: src/ui/log_chat_window.py:255
+msgid "Encrypted Log"
+msgstr ""
+
+#: src/ui/log_chat_window.py:256
+msgid "\"{0}\" contains text from an encrypted log. To answer, it is sent to {1} decrypted. Send it?"
+msgstr ""
+
+#: src/ui/log_chat_window.py:276
+msgid "The LLM settings have changed. Ask again."
+msgstr ""
+
+#: src/ui/log_chat_window.py:281 src/utils/llm_config.py:74
+msgid "The LLM configuration is invalid: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:316
+msgid "Unexpected error: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:324 test/ui/test_log_chat_window.py:199
+msgid "[Stopped]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:340
+msgid "Reading the logs... ({0})"
+msgstr ""
+
+#: src/ui/log_chat_window.py:347
+msgid "{0} characters sent to {1}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:349
+msgid "another machine"
+msgstr ""
+
+#: src/ui/log_chat_window.py:351
+msgid "logs: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:353
+msgid "read only at the end: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:355
+msgid "not read: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:357
+msgid "kinds of errors left out: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:359
+msgid "credentials masked: {0}"
+msgstr ""
+
+#: src/ui/log_chat_window.py:361
+msgid "Waiting for the answer..."
+msgstr ""
+
+#: src/ui/log_chat_window.py:369
+msgid "The model is reasoning..."
+msgstr ""
+
+#: src/ui/log_chat_window.py:371
+msgid "Answering..."
+msgstr ""
+
+#: src/ui/log_chat_window.py:379
+msgid "[The model declined to answer or broke off its answer.]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:381
+msgid "[The answer ran out of room before it began. Raise the context size or shorten the log excerpt.]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:382
+msgid "[The model returned no answer.]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:384
+msgid "[The answer was cut off at the length limit.]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:392 test/ui/test_log_chat_window.py:279
+msgid ""
+"The server seems to have read only part of the log excerpt. Shorten the excerpt in the LLM settings or raise the "
+"server's context size."
+msgstr ""
+
+#: src/ui/log_chat_window.py:397 test/ui/test_log_chat_window.py:175 test/ui/test_log_chat_window.py:188
+msgid "[Error: {0}]"
+msgstr ""
+
+#: src/ui/log_chat_window.py:453
+msgid "Sent Text"
+msgstr ""
+
+#: src/ui/log_chat_window.py:456
+msgid "Sent with the last question to {0}. The log excerpt is shown with its line breaks; it is sent as one JSON string."
+msgstr ""
+
+#: src/ui/main_window.py:113
 msgid "Your trackers could not be read, and no changes will be saved until that is resolved."
 msgstr ""
 
-#: src/ui/main_window.py:127 src/ui/tracker_dialog.py:35 src/ui/tracker_dialog.py:45 test/ui/test_tracker_dialog.py:28
+#: src/ui/main_window.py:137 src/ui/tracker_dialog.py:35 src/ui/tracker_dialog.py:45 test/ui/test_tracker_dialog.py:28
 msgid "Create New Tracker"
 msgstr ""
 
-#: src/ui/main_window.py:133
+#: src/ui/main_window.py:143
 msgid "Trackers"
 msgstr ""
 
-#: src/ui/main_window.py:150
+#: src/ui/main_window.py:160
 msgid "Log Files"
 msgstr ""
 
-#: src/ui/main_window.py:169
+#: src/ui/main_window.py:179
 msgid "Search in logs..."
 msgstr ""
 
-#: src/ui/main_window.py:171
+#: src/ui/main_window.py:181
 msgid "Search"
 msgstr ""
 
-#: src/ui/main_window.py:182
+#: src/ui/main_window.py:192
 msgid "Show line numbers"
 msgstr ""
 
-#: src/ui/main_window.py:190
+#: src/ui/main_window.py:200
 msgid "Use regular expression"
 msgstr ""
 
-#: src/ui/main_window.py:198
-msgid "Match only at start of log line (after level: INFO, ERROR, WARNING, DEBUG, TRACE)"
+#: src/ui/main_window.py:208
+msgid "Match only at start of log line (after level: INFO, ERROR, WARNING, DEBUG, TRACE, CRITICAL, FATAL)"
 msgstr ""
 
-#: src/ui/main_window.py:206
+#: src/ui/main_window.py:216
 msgid "Search all log files in the tracker (not just the selected file)"
 msgstr ""
 
-#: src/ui/main_window.py:215
+#: src/ui/main_window.py:225
 msgid "Group multi-line logger calls (tracebacks, formatted messages) into single entries"
 msgstr ""
 
-#: src/ui/main_window.py:222
+#: src/ui/main_window.py:232
 msgid "B:"
 msgstr ""
 
-#: src/ui/main_window.py:223
+#: src/ui/main_window.py:233
 msgid "Entries of context to show before each match"
 msgstr ""
 
-#: src/ui/main_window.py:230
+#: src/ui/main_window.py:240
 msgid "A:"
 msgstr ""
 
-#: src/ui/main_window.py:231
+#: src/ui/main_window.py:241
 msgid "Entries of context to show after each match"
 msgstr ""
 
-#: src/ui/main_window.py:235
+#: src/ui/main_window.py:245
 msgid "Clear"
 msgstr ""
 
-#: src/ui/main_window.py:240
+#: src/ui/main_window.py:250
 msgid "Refresh"
 msgstr ""
 
-#: src/ui/main_window.py:249
+#: src/ui/main_window.py:259
 msgid "Reload the shown log file automatically when it changes"
 msgstr ""
 
-#: src/ui/main_window.py:267
+#: src/ui/main_window.py:277
 msgid "Open in Editor"
 msgstr ""
 
-#: src/ui/main_window.py:273
+#: src/ui/main_window.py:283
 msgid "Use Default Editor"
 msgstr ""
 
-#: src/ui/main_window.py:276
+#: src/ui/main_window.py:286
 msgid "Copy path to clipboard"
 msgstr ""
 
-#: src/ui/main_window.py:279
+#: src/ui/main_window.py:289
 msgid "Configure Custom Editor..."
 msgstr ""
 
-#: src/ui/main_window.py:286
+#: src/ui/main_window.py:296
 msgid "Current: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:288 src/ui/main_window.py:1339
+#: src/ui/main_window.py:298 src/ui/main_window.py:1376
 msgid "Clear Custom Editor"
 msgstr ""
 
-#: src/ui/main_window.py:301
+#: src/ui/main_window.py:306
+msgid "LLM"
+msgstr ""
+
+#: src/ui/main_window.py:307
+msgid "Language model features"
+msgstr ""
+
+#: src/ui/main_window.py:312
+msgid "Analyze File..."
+msgstr ""
+
+#: src/ui/main_window.py:314
+msgid "Analyze All Files of the Tracker..."
+msgstr ""
+
+#: src/ui/main_window.py:316
+msgid "Explain Selection..."
+msgstr ""
+
+#: src/ui/main_window.py:318
+msgid "Discuss Search Results..."
+msgstr ""
+
+#: src/ui/main_window.py:321
+msgid "LLM Settings..."
+msgstr ""
+
+#: src/ui/main_window.py:335
 msgid "Load earlier lines"
 msgstr ""
 
-#: src/ui/main_window.py:303
+#: src/ui/main_window.py:337
 msgid "Load the part of the file before what is shown"
 msgstr ""
 
-#: src/ui/main_window.py:407 src/ui/main_window.py:1204 src/ui/main_window.py:1236 src/ui/main_window.py:1244
-#: src/ui/main_window.py:1367
+#: src/ui/main_window.py:441 src/ui/main_window.py:1241 src/ui/main_window.py:1273 src/ui/main_window.py:1281
+#: src/ui/main_window.py:1499
 msgid "Error"
 msgstr ""
 
-#: src/ui/main_window.py:407
+#: src/ui/main_window.py:441
 msgid "Failed to create tracker: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:461
+#: src/ui/main_window.py:495
 msgid "Path: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:462 src/ui/main_window.py:854 src/ui/main_window.py:943
+#: src/ui/main_window.py:496 src/ui/main_window.py:889 src/ui/main_window.py:978
 msgid "Size: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:465
+#: src/ui/main_window.py:499
 msgid "Warnings:"
 msgstr ""
 
-#: src/ui/main_window.py:489 src/ui/main_window.py:1148
+#: src/ui/main_window.py:523 src/ui/main_window.py:1185
 msgid "No log files found in the tracked directories."
 msgstr ""
 
-#: src/ui/main_window.py:490
+#: src/ui/main_window.py:524
 msgid "Add directories containing log files to this tracker."
 msgstr ""
 
-#: src/ui/main_window.py:506
+#: src/ui/main_window.py:540
 msgid "Last modified"
 msgstr ""
 
-#: src/ui/main_window.py:540 test/ui/test_log_viewing.py:124
+#: src/ui/main_window.py:574 test/ui/test_log_viewing.py:124
 msgid "⚠️  File contains a very long line. Showing first 10KB:"
 msgstr ""
 
-#: src/ui/main_window.py:548
+#: src/ui/main_window.py:582
 msgid "... (truncated, original length: {0} characters)"
 msgstr ""
 
-#: src/ui/main_window.py:616
+#: src/ui/main_window.py:651
 msgid "Loading {0}..."
 msgstr ""
 
-#: src/ui/main_window.py:688
+#: src/ui/main_window.py:723
 msgid "Auto-refresh is paused for {0}: at {1} it is too large to read in full on every change. Use Refresh to reload it."
 msgstr ""
 
-#: src/ui/main_window.py:771
+#: src/ui/main_window.py:806
 msgid "The file has changed since it was shown, so it is shown again from its end."
 msgstr ""
 
-#: src/ui/main_window.py:776
+#: src/ui/main_window.py:811
 msgid "Could not load earlier lines: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:826
+#: src/ui/main_window.py:861
 msgid "⚠️  Cannot display file: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:835 src/ui/main_window.py:1179
+#: src/ui/main_window.py:870 src/ui/main_window.py:1216
 msgid "❌ Error reading file: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:840
+#: src/ui/main_window.py:875
 msgid "Lines shown"
 msgstr ""
 
-#: src/ui/main_window.py:840 src/ui/main_window.py:924
+#: src/ui/main_window.py:875 src/ui/main_window.py:959
 msgid "Lines"
 msgstr ""
 
-#: src/ui/main_window.py:848
+#: src/ui/main_window.py:883
 msgid "Updated today"
 msgstr ""
 
-#: src/ui/main_window.py:856 src/ui/main_window.py:932
+#: src/ui/main_window.py:891 src/ui/main_window.py:967
 msgid "Unknown"
 msgstr ""
 
-#: src/ui/main_window.py:864
+#: src/ui/main_window.py:899
 msgid "the decompressed contents"
 msgstr ""
 
-#: src/ui/main_window.py:866
+#: src/ui/main_window.py:901
 msgid "the decrypted contents"
 msgstr ""
 
-#: src/ui/main_window.py:870
+#: src/ui/main_window.py:905
 msgid "⏱️  Showing the last {0} of {1}. Earlier lines are not loaded - open the file in an editor to see them."
 msgstr ""
 
-#: src/ui/main_window.py:876
+#: src/ui/main_window.py:911
 msgid "Use \"Load earlier lines\" above to see more."
 msgstr ""
 
-#: src/ui/main_window.py:880
+#: src/ui/main_window.py:915
 msgid "📦 Compressed file detected"
 msgstr ""
 
-#: src/ui/main_window.py:883 test/ui/test_log_viewing.py:178
+#: src/ui/main_window.py:918 test/ui/test_log_viewing.py:178
 msgid "🔒 Encrypted log, decrypted for viewing"
 msgstr ""
 
-#: src/ui/main_window.py:886
+#: src/ui/main_window.py:921
 msgid "⚠️  {0} record(s) could not be decrypted and are not shown"
 msgstr ""
 
-#: src/ui/main_window.py:986
+#: src/ui/main_window.py:1021
 msgid "Invalid regular expression: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1030
+#: src/ui/main_window.py:1065
 msgid "regex"
 msgstr ""
 
-#: src/ui/main_window.py:1030
+#: src/ui/main_window.py:1065
 msgid "plain text"
 msgstr ""
 
-#: src/ui/main_window.py:1031
+#: src/ui/main_window.py:1066
 msgid "limit to line start"
 msgstr ""
 
-#: src/ui/main_window.py:1031
+#: src/ui/main_window.py:1066
 msgid "full line"
 msgstr ""
 
-#: src/ui/main_window.py:1037 test/ui/test_search.py:216 test/ui/test_search.py:416
+#: src/ui/main_window.py:1072 test/ui/test_search.py:216 test/ui/test_search.py:416
 msgid "File: {0} Found {1} matches"
 msgstr ""
 
-#: src/ui/main_window.py:1048
+#: src/ui/main_window.py:1083
 msgid "Skipped {0} file(s):"
 msgstr ""
 
-#: src/ui/main_window.py:1062
+#: src/ui/main_window.py:1097
 msgid "Found {0} matches in {1} file(s) (searched {2} file(s))"
 msgstr ""
 
-#: src/ui/main_window.py:1071
+#: src/ui/main_window.py:1106
 msgid "{0} ({1} match(es))"
 msgstr ""
 
-#: src/ui/main_window.py:1116
+#: src/ui/main_window.py:1151
 msgid "Searching..."
 msgstr ""
 
-#: src/ui/main_window.py:1140
+#: src/ui/main_window.py:1177
 msgid "❌ Search failed: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1162
+#: src/ui/main_window.py:1199
 msgid "No matches found for '{0}' across {1} file(s) ({2}, {3})"
 msgstr ""
 
-#: src/ui/main_window.py:1174
+#: src/ui/main_window.py:1211
 msgid "⚠️  Cannot search file: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1192
+#: src/ui/main_window.py:1229
 msgid "No matches found for '{0}' ({1}, {2})"
 msgstr ""
 
-#: src/ui/main_window.py:1204
+#: src/ui/main_window.py:1241
 msgid "Failed to load tracker: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1236
+#: src/ui/main_window.py:1273
 msgid "Failed to update tracker: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1244
+#: src/ui/main_window.py:1281
 msgid "Failed to delete tracker: {0}"
 msgstr ""
 
-#: src/ui/main_window.py:1256
+#: src/ui/main_window.py:1293
 msgid "Deleted tracker \"{0}\""
 msgstr ""
 
-#: src/ui/main_window.py:1269 src/ui/main_window.py:1282 src/ui/main_window.py:1292
+#: src/ui/main_window.py:1306 src/ui/main_window.py:1319 src/ui/main_window.py:1329
 msgid "No File Selected"
 msgstr ""
 
-#: src/ui/main_window.py:1269 src/ui/main_window.py:1282
+#: src/ui/main_window.py:1306 src/ui/main_window.py:1319
 msgid "Please select a log file to open in the editor."
 msgstr ""
 
-#: src/ui/main_window.py:1276 src/ui/main_window.py:1286
+#: src/ui/main_window.py:1313 src/ui/main_window.py:1323
 msgid "Opening in editor"
 msgstr ""
 
-#: src/ui/main_window.py:1292
+#: src/ui/main_window.py:1329
 msgid "Please select a log file to copy its path."
 msgstr ""
 
-#: src/ui/main_window.py:1297
+#: src/ui/main_window.py:1334
 msgid "Path copied to clipboard"
 msgstr ""
 
-#: src/ui/main_window.py:1305
+#: src/ui/main_window.py:1342
 msgid "Configure Custom Editor"
 msgstr ""
 
-#: src/ui/main_window.py:1306
+#: src/ui/main_window.py:1343
 msgid "Enter custom editor command (use {filepath} as placeholder for file path):"
 msgstr ""
 
-#: src/ui/main_window.py:1307
+#: src/ui/main_window.py:1344
 msgid "Examples:"
 msgstr ""
 
-#: src/ui/main_window.py:1317
+#: src/ui/main_window.py:1354
 msgid "Invalid Command"
 msgstr ""
 
-#: src/ui/main_window.py:1318
+#: src/ui/main_window.py:1355
 msgid "The command must contain {filepath} as a placeholder for the file path."
 msgstr ""
 
-#: src/ui/main_window.py:1323
+#: src/ui/main_window.py:1360
 msgid "Executable Not Found"
 msgstr ""
 
-#: src/ui/main_window.py:1324
+#: src/ui/main_window.py:1361
 msgid "The executable '{0}' was not found in your system PATH."
 msgstr ""
 
-#: src/ui/main_window.py:1325
+#: src/ui/main_window.py:1362
 msgid "Do you want to save this command anyway?"
 msgstr ""
 
-#: src/ui/main_window.py:1331
+#: src/ui/main_window.py:1368
 msgid "Custom editor saved"
 msgstr ""
 
-#: src/ui/main_window.py:1335 src/ui/main_window.py:1346
+#: src/ui/main_window.py:1372 src/ui/main_window.py:1383
 msgid "Custom editor cleared"
 msgstr ""
 
-#: src/ui/main_window.py:1340
+#: src/ui/main_window.py:1377
 msgid "Are you sure you want to clear the custom editor command?"
 msgstr ""
 
-#: src/ui/main_window.py:1341
+#: src/ui/main_window.py:1378
 msgid "This will revert to using the system default editor."
 msgstr ""
 
-#: src/ui/main_window.py:1363 test/ui/test_main_window_source_drift.py:25
+#: src/ui/main_window.py:1390 test/ui/test_log_chat_window.py:305
+msgid "Select a log file first."
+msgstr ""
+
+#: src/ui/main_window.py:1391
+msgid "Ask a language model about the selected log file"
+msgstr ""
+
+#: src/ui/main_window.py:1393
+msgid "Select a tracker with log files first."
+msgstr ""
+
+#: src/ui/main_window.py:1394
+msgid "Ask a language model about all log files of this tracker together"
+msgstr ""
+
+#: src/ui/main_window.py:1396
+msgid "Select text in the log viewer first."
+msgstr ""
+
+#: src/ui/main_window.py:1397
+msgid "Ask a language model about the text selected in the log viewer"
+msgstr ""
+
+#: src/ui/main_window.py:1399
+msgid "Search for something first."
+msgstr ""
+
+#: src/ui/main_window.py:1400
+msgid "Ask a language model about the entries the search found"
+msgstr ""
+
+#: src/ui/main_window.py:1403 test/ui/test_log_chat_window.py:300
+msgid "Enable the LLM features in the LLM settings first."
+msgstr ""
+
+#: src/ui/main_window.py:1444
+msgid "All logs of {0}"
+msgstr ""
+
+#: src/ui/main_window.py:1461
+msgid "Selection from {0}"
+msgstr ""
+
+#: src/ui/main_window.py:1461
+msgid "Selection"
+msgstr ""
+
+#: src/ui/main_window.py:1469
+msgid "Search results for \"{0}\""
+msgstr ""
+
+#: src/ui/main_window.py:1475
+msgid "LLM settings saved"
+msgstr ""
+
+#: src/ui/main_window.py:1495 test/ui/test_main_window_source_drift.py:25
 msgid "This build differs from its source checkout. Details are in the log."
 msgstr ""
 
@@ -615,6 +1205,18 @@ msgstr ""
 
 #: src/utils/file_handler.py:660
 msgid "File is valid for viewing"
+msgstr ""
+
+#: src/utils/llm_config.py:86 test/unit/test_llm_config.py:103
+msgid "The stored LLM API key cannot be read. Enter it again in the LLM settings."
+msgstr ""
+
+#: src/utils/llm_config.py:101
+msgid "The LLM is switched off in the settings."
+msgstr ""
+
+#: src/utils/llm_config.py:104
+msgid "Choose a model in the LLM settings for a server on another machine."
 msgstr ""
 
 #: src/utils/translations.py:67

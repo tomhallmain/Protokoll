@@ -17,8 +17,11 @@ import re
 
 # Levels recognized both when detecting entry starts and when stripping a leading
 # level prefix for "limit to line start" matching. Kept as one list so the two can't
-# drift apart.
-LOG_LEVELS = "INFO|ERROR|WARNING|DEBUG|TRACE"
+# drift apart. WARNING comes before WARN, which would otherwise match its start.
+LOG_LEVELS = "INFO|ERROR|WARNING|WARN|DEBUG|TRACE|CRITICAL|FATAL"
+
+# Terminal escape sequences, which a colored log can carry before its timestamp.
+ANSI_ESCAPE_PATTERN = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 # Primary entry-start signal: a leading timestamp, covering the common variants
 # (date/time separated by a space or 'T', optional fractional seconds).
@@ -46,6 +49,8 @@ DEFAULT_MAX_ENTRY_LINES = 200
 
 def is_entry_start(line):
     """Whether this physical line begins a new logical entry."""
+    if "\x1b" in line:
+        line = ANSI_ESCAPE_PATTERN.sub("", line)
     return bool(ENTRY_START_TIMESTAMP_PATTERN.match(line)
                 or ENTRY_START_LEVEL_PATTERN.match(line))
 
